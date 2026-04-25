@@ -24,14 +24,11 @@ float worldArray[4][4] = {
 int MyTeam;
 __int64 _VIEWANGLE = 0;
 std::vector<ApexEntity> apexEntityList;
-bool aim;
-bool aimThreadStop;
-__int64 aimEntity;
 int windowW;
 int windowH;
 POINT CentWindow;
 
-/*ĞÅÏ¢Ïß³Ì*/
+/*ä¿¡æ¯çº¿ç¨‹*/
 DWORD WINAPI InfoThread(LPVOID lpParam) {
 	int a = false;
 	CentWindow = { 0, 0 };
@@ -40,8 +37,8 @@ DWORD WINAPI InfoThread(LPVOID lpParam) {
 		if (gameID == 0) exit(0);
 		POINT tempGamePoint = {};
 		RECT tempGameRect = {};
-		ClientToScreen(hGameWind, &tempGamePoint);//»ñÈ¡ÓÎÏ·´°¿ÚÖµĞ´ÈëtempgamepointµÄµØÖ·  ÊÇ°Ñ´°¿Ú×ø±ê×ª»»ÎªÆÁÄ»×ø±ê
-		GetClientRect(hGameWind, &tempGameRect);//»ñÈ¡´°¿Ú´óĞ¡
+		ClientToScreen(hGameWind, &tempGamePoint);//è·å–æ¸¸æˆçª—å£å€¼å†™å…¥tempgamepointçš„åœ°å€  æ˜¯æŠŠçª—å£åæ ‡è½¬æ¢ä¸ºå±å¹•åæ ‡
+		GetClientRect(hGameWind, &tempGameRect);//è·å–çª—å£å¤§å°
 		if (tempGamePoint.x != gamePoint.x || tempGamePoint.y != gamePoint.y || tempGameRect.right != gameRect.right || tempGameRect.bottom != gameRect.bottom)
 		{
 			MoveWindow(myHWND, tempGamePoint.x, tempGamePoint.y, tempGameRect.right, tempGameRect.bottom, true);
@@ -49,36 +46,31 @@ DWORD WINAPI InfoThread(LPVOID lpParam) {
 		}
 		gamePoint = tempGamePoint;
 		gameRect = tempGameRect;
-		windowW = gameRect.right;//»ñÈ¡ÓÎÏ·¿í¶È
-		windowH = gameRect.bottom;//»ñÈ¡ÓÎÏ·¸ß¶È
-		CentWindow.x = windowW / 2;//»ñÈ¡ÓÎÏ·ÖĞĞÄµÄµã
+		windowW = gameRect.right;//è·å–æ¸¸æˆå®½åº¦
+		windowH = gameRect.bottom;//è·å–æ¸¸æˆé«˜åº¦
+		CentWindow.x = windowW / 2;//è·å–æ¸¸æˆä¸­å¿ƒçš„ç‚¹
 		CentWindow.y = windowH / 2;
 
 		readMem(gamePID, hGameModule + OFFSET_ViewRender, 8, &TempPoint);
-		readMem(gamePID, TempPoint + OFFSET_ViewMatrix, 8, &ArrayPoint);//»ñÈ¡¾ØÕóĞÅÏ¢
-		readMem(gamePID, hGameModule + LocalPlayer, 8, &MySelfPoint);//»ñÈ¡ÎÒµÄĞÅÏ¢µÄµØÖ·
-		readMem(gamePID, MySelfPoint + m_iTeamNum, 4, &MyTeam);//»ñÈ¡ÎÒµÄ¶ÓÎéµÄºÅÂë
+		readMem(gamePID, TempPoint + OFFSET_ViewMatrix, 8, &ArrayPoint);//è·å–çŸ©é˜µä¿¡æ¯
+		readMem(gamePID, hGameModule + LocalPlayer, 8, &MySelfPoint);//è·å–æˆ‘çš„ä¿¡æ¯çš„åœ°å€
+		readMem(gamePID, MySelfPoint + m_iTeamNum, 4, &MyTeam);//è·å–æˆ‘çš„é˜Ÿä¼çš„å·ç 
 		_VIEWANGLE = MySelfPoint + OFFSET_VIEWANGLE;
 		Sleep(1000);
 	}
 	return 0;
 }
-/*ÎïÆ··¢¹â*/
-void itemGlow(__int64 cuPoint) {
-	//1379961481);//1363184265);//1396738697);//true);//1);
-	Write<uintptr_t>((uint32_t)gamePID, cuPoint + 0x02c0, 1379961481);//m_highlightFunctionBits
-}
-/*ÊµÎï´¦ÀíÏß³Ì*/
+/*å®ç‰©å¤„ç†çº¿ç¨‹*/
 DWORD WINAPI EntityManager(LPVOID lpParam) {
-	initEntityNames();//³õÊ¼»¯ÊµÎïµÄid¶ÔÓ¦Ãû³Æ£¬·ÖÅäÄÚ´æ
+	initEntityNames();//åˆå§‹åŒ–å®ç‰©çš„idå¯¹åº”åç§°ï¼Œåˆ†é…å†…å­˜
 	initBones();
-	EntityListPoint = hGameModule + cl_entitylist;//ÓÎÏ·»ùÖ·¼ÓÍæ¼ÒÁĞ±íµÄµØÖ·Æ«ÒÆ¾ÍÊÇÍæ¼ÒÁĞ±íÏÖÔÚµÄµØÖ·
+	EntityListPoint = hGameModule + cl_entitylist;//æ¸¸æˆåŸºå€åŠ ç©å®¶åˆ—è¡¨çš„åœ°å€åç§»å°±æ˜¯ç©å®¶åˆ—è¡¨ç°åœ¨çš„åœ°å€
 	bool a = false;
 	char* apexName = (char*)calloc(32, 32);
 	__int64 cuPoint;
 	int len = 65536 << 5;
-	char* EntityListMem = (char*)malloc(len + 1);//ÊµÎïÁĞ±íµÄ»º´æ
-	char* EntityMemCached = (char*)malloc(0x10340);//µ¥¸öÊµÎïĞÅÏ¢µÄ»º´æ
+	char* EntityListMem = (char*)malloc(len + 1);//å®ç‰©åˆ—è¡¨çš„ç¼“å­˜
+	char* EntityMemCached = (char*)malloc(0x10340);//å•ä¸ªå®ç‰©ä¿¡æ¯çš„ç¼“å­˜
 	char* prop_scriptBuff = (char*)malloc(512);
 	char* weaponData = (char*)malloc(m_flProjectileSpeed + 16);
 	char* weaponModelStr = (char*)malloc(50);
@@ -86,22 +78,22 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 
 	char* mySelfData = (char*)malloc(0x44b8 + 160);
 	while (!a) {
-		Sleep(300);//300msË¢ĞÂÊ±¼ä
+		Sleep(300);//300msåˆ·æ–°æ—¶é—´
 		readMem(gamePID, MySelfPoint, 0x44b8 + 160, mySelfData);
 		vector<ApexEntity> tempEntityList;
-		readMem(gamePID, EntityListPoint, len, EntityListMem);//¶ÁÈ¡ÊµÎïÁĞ±í
+		readMem(gamePID, EntityListPoint, len, EntityListMem);//è¯»å–å®ç‰©åˆ—è¡¨
 		Vec3D myLocal = {};
 		readVec3D(MySelfPoint + m_vecAbsOrigin, &myLocal);
 		//printf("myLocal.x:%f\n", myLocal.x);
 		for (int i = 0; i < 65535; ++i) {
-			cuPoint = *(__int64*)&EntityListMem[i << 5];//´ÓÊµÎïÁĞ±íÖĞ¶ÁÈ¡Ã¿¸öÊµÎïµÄµØÖ·,Ò²¾ÍÊÇiÓÒÒÆÎåÎ»¾ÍÊÇÊµÎïµØÖ·
+			cuPoint = *(__int64*)&EntityListMem[i << 5];//ä»å®ç‰©åˆ—è¡¨ä¸­è¯»å–æ¯ä¸ªå®ç‰©çš„åœ°å€,ä¹Ÿå°±æ˜¯iå³ç§»äº”ä½å°±æ˜¯å®ç‰©åœ°å€
 			if (cuPoint < 1000000) continue;
-			readMem(gamePID, cuPoint, 65537, EntityMemCached);//»ñÈ¡µ¥¸öÊµÎïµÄĞÅÏ¢
+			readMem(gamePID, cuPoint, 65537, EntityMemCached);//è·å–å•ä¸ªå®ç‰©çš„ä¿¡æ¯
 			__int64 apexNamePoint = 0;
-			apexNamePoint = *(__int64*)&EntityMemCached[m_iSignifierName];//ÀàĞÍÃû prop_survivalµÄµØÖ·
+			apexNamePoint = *(__int64*)&EntityMemCached[m_iSignifierName];//ç±»å‹å prop_survivalçš„åœ°å€
 			if (apexNamePoint < 1000000) continue;
-			readMem(gamePID, apexNamePoint, 32, apexName);//´ÓÀàĞÍÃûµØÖ·ÖĞ¶ÁÈ¡ÀàĞÍÃû
-			if (appConfigs.KaiFaZheXuanXiang) {//ON·¢Õß
+			readMem(gamePID, apexNamePoint, 32, apexName);//ä»ç±»å‹ååœ°å€ä¸­è¯»å–ç±»å‹å
+			if (appConfigs.KaiFaZheXuanXiang) {//ONå‘è€…
 				int flag = *(int*)&EntityMemCached[m_customScriptInt];
 				Vec3D local = *(Vec3D*)&EntityMemCached[m_vecAbsOrigin];
 				//printf("local.x:%f\n",local.x);
@@ -119,7 +111,7 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				//printf("apexName: %s  ModelName: %s distance:%d\n",apexName, ModelName, distance);
 				continue;
 			}
-			else if (!memcmp(apexName, "prop_survival", 14)) { //ÎïÆ·Í¸ÊÓ type = 0
+			else if (!memcmp(apexName, "prop_survival", 14)) { //ç‰©å“é€è§† type = 0
 				Vec3D local = *(Vec3D*)&EntityMemCached[m_vecAbsOrigin];
 				float xx = local.x - myLocal.x;
 				float yy = local.y - myLocal.y;
@@ -127,7 +119,6 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				float distance = sqrt(xx * xx + yy * yy + zz * zz);
 				distance *= 0.01905f;
 				if (distance > 350)continue;
-				itemGlow(cuPoint);
 				int flag = *(int*)&EntityMemCached[m_customScriptInt];
 				//printf("flag: %d\n", flag);
 				ItemInfo item = entityNames[flag];
@@ -141,7 +132,7 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				tempEntityList.emplace_back(entity);
 				continue;
 			}
-			else if (!memcmp(apexName, "player", 7) || !memcmp(apexName, "npc_dummie", 10)) {//ÈËÎïÍ¸ÊÓ type = 1
+			else if (!memcmp(apexName, "player", 7) || !memcmp(apexName, "npc_dummie", 10)) {//äººç‰©é€è§† type = 1
 				Vec3D local = *(Vec3D*)&EntityMemCached[m_vecAbsOrigin];
 				int team = *(int*)&EntityMemCached[m_iTeamNum];
 				if (team == MyTeam) continue;
@@ -151,7 +142,7 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				float zz = local.z - myLocal.z;
 				float distance = sqrt(xx * xx + yy * yy + zz * zz);
 				distance *= 0.01905f;
-				if (distance > appConfigs.TouShiFanWei) continue;//Í¸ÊÓ·¶Î§
+				if (distance > appConfigs.TouShiFanWei) continue;//é€è§†èŒƒå›´
 				int weaponEntityid = 0;
 				__int64 weaponEntityPoint = 0;
 				weaponEntityid = *(int*)&EntityMemCached[m_latestPrimaryWeapons];// +m_allWeapons];
@@ -160,9 +151,9 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				if (weaponEntityid > 0 && weaponEntityid < 65535) {
 					readMem(gamePID, EntityListPoint + (weaponEntityid << 5), 8, &weaponEntityPoint);
 				}
-				readMem(gamePID, weaponEntityPoint, m_flProjectileSpeed + 32, weaponData);//¶ÁÈ¡ÎäÆ÷ĞÅÏ¢»º´æÇø
+				readMem(gamePID, weaponEntityPoint, m_flProjectileSpeed + 32, weaponData);//è¯»å–æ­¦å™¨ä¿¡æ¯ç¼“å­˜åŒº
 				GetEntityTypeStr(weaponEntityPoint, entityInfoNameStr);
-				if (!memcmp("mdl/weapons/", entityInfoNameStr, 12)) {//ÔÚÄ£ĞÍÃû³ÆÖĞÌáÈ¡ÎäÆ÷Ãû³Æ
+				if (!memcmp("mdl/weapons/", entityInfoNameStr, 12)) {//åœ¨æ¨¡å‹åç§°ä¸­æå–æ­¦å™¨åç§°
 					char* newModelName = &entityInfoNameStr[12];
 					for (size_t i = 0; i < 50; i++) {
 						if (newModelName[i] == '/') {
@@ -180,7 +171,7 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				tempEntityList.emplace_back(entity);
 				continue;
 			}
-			else if (!memcmp(apexName, "npc_frag", 8) || !memcmp(apexName, "npc_marvin", 10)) {//type = 2  npc¾ÍÊÇNon-Player Character,Ò²¾ÍÊÇ·ÇÍæ¼Ò¿ØÖÆ½ÇÉ«
+			else if (!memcmp(apexName, "npc_frag", 8) || !memcmp(apexName, "npc_marvin", 10)) {//type = 2  npcå°±æ˜¯Non-Player Character,ä¹Ÿå°±æ˜¯éç©å®¶æ§åˆ¶è§’è‰²
 				if (!appConfigs.XianShiZhaZhu) continue;
 				int flag = *(int*)&EntityMemCached[m_customScriptInt];
 				Vec3D local = *(Vec3D*)&EntityMemCached[m_vecAbsOrigin];
@@ -205,12 +196,12 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 				if (distance > 200)continue;
 				GetEntityTypeStr(cuPoint, prop_scriptBuff);
 				//printf("prop_scriptBuff: %s\n", prop_scriptBuff);
-				if (memcmp(prop_scriptBuff, "mdl/props/caustic_gas_tank", 26)) continue; //¶¾Æø¹Ş
+				if (memcmp(prop_scriptBuff, "mdl/props/caustic_gas_tank", 26)) continue; //æ¯’æ°”ç½
 				ApexEntity entity = { cuPoint, 3, flag, NULL, apexName, ImColor(255, 0, 0), 0, distance, {} };
 				tempEntityList.emplace_back(entity);
 				continue;
 			}
-			else if (!memcmp(apexName, "player_vehicle", 14)) {//type = 3  ÔØ¾ß
+			else if (!memcmp(apexName, "player_vehicle", 14)) {//type = 3  è½½å…·
 				int flag = *(int*)&EntityMemCached[m_customScriptInt];
 				Vec3D local = *(Vec3D*)&EntityMemCached[m_vecAbsOrigin];
 				float xx = local.x - myLocal.x;
@@ -240,155 +231,7 @@ DWORD WINAPI EntityManager(LPVOID lpParam) {
 			}
 		}
 		apexEntityList.clear();
-		apexEntityList = tempEntityList;//Í¬²½ÊµÎïĞÅÏ¢
-	}
-	return 0;
-}
-
-DWORD WINAPI SuperAim(LPVOID lpParam) {
-	aim = false;
-	aimEntity = 0;
-	char* weaponData = (char*)malloc(m_flProjectileSpeed + 16);
-	char* aimPlayerData = (char*)malloc(m_vecVelocity + 160);//´´½¨Ò»¸öÖ¸¶¨´óĞ¡µÄ»º´æÇø
-	char* mySelfData = (char*)malloc(0x24b8 + 160);
-	Vec3D lastLocal = { 0.f, 0.f, 0.f };
-	DVec3D VectorVec3D = { 0, 0, 0 };
-	INT64 lastTime = 0;
-	int getNum = 4;
-	Vec3D lastbreath = { 0.f, 0.f, 0.f };
-
-	while (true) {
-		int weaponEntityid = 0;
-		__int64 weaponEntityPoint = 0;
-		float bulletSpeed = 0;
-		float bullet_gv = 0;
-		INT64 nowTime = 0;
-		if (!aim) {
-			aimEntity = 0;
-			aimThreadStop = true;
-			VectorVec3D = { 0.f, 0.f, 0.f };
-			lastLocal = { 0, 0, 0 };
-			lastTime = 0;
-			SuspendThread(hAimThread);
-		}
-		readMem(gamePID, MySelfPoint, 0x24b8 + 160, mySelfData);//¶ÁÈ¡µ½ÎÒµÄĞÅÏ¢»º´æÇø Ö®Ç°¶ÁÈ¡µÄ´óĞ¡Ì«Ğ¡ÁË£¬¶Á²»ÍêÕû
-		readMem(gamePID, aimEntity, m_vecVelocity + 160, aimPlayerData);//¶ÁÈ¡µ½±»Ãé×¼Íæ¼ÒµÄĞÅÏ¢»º´æÇø
-		weaponEntityid = *(int*)&mySelfData[m_latestPrimaryWeapons];// +m_allWeapons];m_fIsSprinting
-		weaponEntityid &= 0xFFFF;
-		//printf("weaponEntityid: %d\n", weaponEntityid);
-		if (weaponEntityid > 0 && weaponEntityid < 65535) {
-			readMem(gamePID, EntityListPoint + (weaponEntityid << 5), 8, &weaponEntityPoint);
-		}
-		readMem(gamePID, weaponEntityPoint, m_flProjectileSpeed + 32, weaponData);//¶ÁÈ¡ÎäÆ÷ĞÅÏ¢»º´æÇø
-		bulletSpeed = *(float*)&weaponData[m_flProjectileSpeed];
-		//printf("bulletSpeed:%0.9f\n", bulletSpeed);
-		if (bulletSpeed < 10) {
-			bulletSpeed = 15000;
-		}
-		//bullet_gv = *(float*)&weaponData[m_flProjectileScale];
-		//printf("bullet_gv:%f\n", bullet_gv);
-		Vec3D entityLocal = *(Vec3D*)&aimPlayerData[m_vecAbsOrigin];//ÈËÎïÔ­µãÎ»ÖÃ
-		float matrix[128][3][4];
-		GetBoneArray(aimEntity, &matrix);//»ñÈ¡±»Ãé×¼ÈËÎï¾ØÕó
-		Vec3D headLocal = CalcBonePos(matrix, Bones::head, entityLocal);//ÈËÎïÍ·²¿Î»ÖÃ
-		Vec3D neckLocal = CalcBonePos(matrix, Bones::neck, entityLocal);//ÈËÎï¾±²¿Î»ÖÃ
-		Vec3D chestLocal = CalcBonePos(matrix, Bones::chest, entityLocal);//ÈËÎï¾±²¿Î»ÖÃ
-		//Vec3D calcLocal = { (headLocal.x - neckLocal.x) * 0.39f, (headLocal.y - neckLocal.y) * 0.39f, (headLocal.z - neckLocal.z) * 0.39f };
-		//Vec3D aimLocal = { headLocal.x - calcLocal.x, headLocal.y - calcLocal.y, headLocal.z - calcLocal.z };
-		Vec3D aimLocal = headLocal;//×îÖÕµÃµ½µÄµĞÈËÎ»ÖÃ
-		if (lastLocal.x == 0.f) {
-			lastLocal = aimLocal;
-		}
-		Vec3D myLocal = {};
-		if (aimLocal.x == 0 || aimLocal.y == 0 || aimLocal.z == 0) continue;
-		readVec3D(_VIEWANGLE - 28, &myLocal);//¶ÁÈ¡ÎÒµÄÎ»ÖÃ  viewangle-28µÈÓÚÎÒµÄÉãÏñ»úµÄÎ»ÖÃ
-		//readVec3D(_Camerpos, &myLocal);//Ò»ÑùµÄ£¬Ö»ÒªÖªµÀviewangleµÄÆ«ÒÆ¾ÍĞĞ£¬ËäÈ»µÃµ½µÄÆ«ÒÆÖµ²»Ò»Ñù£¬µ«µÃµ½µÄÎ»ÖÃÖµÒ»Ñù
-		float xx = aimLocal.x - myLocal.x;
-		float yy = aimLocal.y - myLocal.y;
-		float zz = aimLocal.z - myLocal.z;
-		float distance = sqrt(xx * xx + yy * yy + zz * zz);//µĞÈËÀëÎÒ¾àÀë
-		if (distance * 0.01905f > 10) aimLocal = neckLocal;
-		if (distance * 0.01905f > 100) aimLocal = chestLocal;
-
-		float flyTime = distance / bulletSpeed;//·ÉĞĞÊ±¼äÎ¢Ãë
-		//printf("flyTime:%0.9f\n", flyTime);
-		QueryPerformanceCounter((LARGE_INTEGER*)&nowTime);//»ñÈ¡ÏÖÔÚÊ±¼ä  Î¢Ãë
-		float flT1 = flyTime * 1000;//·ÉĞĞÊ±¼äÃë
-		INT64 timeSub = nowTime - lastTime;//Ê±¼ä²î
-		//printf("timeSub/10000:  %llf\n", timeSub / 10000);
-		//printf("flT1/getNum:  %llf\n", flT1 / getNum);
-		if (timeSub / 10000 >= (flT1 / getNum)) {//¶¼±ä³ÉÃë¶Ô±È
-			lastTime = nowTime;
-			//¼ÆËãÔ¤ÅĞµÄÎ»ÖÃ
-			VectorVec3D = { (entityLocal.x - lastLocal.x) * getNum, (entityLocal.y - lastLocal.y) * getNum, (entityLocal.z - lastLocal.z) * getNum };
-			lastLocal = entityLocal;
-		}
-		float viewDistance = distance * 0.01905f;//µĞÈËÀëÎÒÊµ¼Ê¾àÀë£¬Ã×Îªµ¥Î»
-		if (viewDistance > 5) {//ONÊ¼Ô¤ÅĞ¾àÀë
-			aimLocal.x += VectorVec3D.x;
-			aimLocal.y += VectorVec3D.y;
-			if (VectorVec3D.z < 100.f) {
-				aimLocal.z += (VectorVec3D.z * 0.67f);
-			}
-			else {
-				aimLocal.z += (VectorVec3D.z * 0.88f);
-			}
-		}
-		xx = aimLocal.x - myLocal.x;//xyzÊÇÒ»¸öÏòÁ¿
-		yy = aimLocal.y - myLocal.y;
-		zz = aimLocal.z - myLocal.z;
-		float lf = atan2f(yy, xx) * rotation;
-		float tb = 0 - ((atan2f(zz, sqrt(xx * xx + yy * yy))) * rotation);
-		float BaseFaill = 630.f * bullet_gv * (flyTime * flyTime);
-		zz += BaseFaill * ((89 - abs(tb)) / 89);
-		tb = 0 - ((atan2f(zz, sqrt(xx * xx + yy * yy))) * rotation);
-		if (!(lf >= 0 || lf <= 0) || !(tb >= 0 || tb <= 0)) continue;
-		Vec3D angle = { tb, lf, 0.f };//×îÖÕÒªĞ´ÈëµÄ·½Ïò½Ç¶È
-		Vec3D punch = *(Vec3D*)&mySelfData[m_vecPunchWeapon_Angle];
-		//Vec3D dynamic = *(Vec3D*)&mySelfData[OFFSET_BREATH_ANGLES];//m_vecPunchBase_AngleÇ¹µÄÊµ¼ÊÃé×¼½Ç¶È
-		//printf("dynamic.x:%f\n", dynamic.x);
-		angle.x -= punch.x;
-		angle.y -= punch.y;
-		Vec3D cuAng = {};
-		readVec3D(_VIEWANGLE, &cuAng);//viewangleÊÇÎÒµ±Ç°µÄ½Ç¶È
-		//angle.z = cuAng.z;
-		writeVec3D(_VIEWANGLE, &angle);//½«½Ç¶ÈĞ´½øÄÚ´æ
-		usleep(10);//Î¢Ãë£¿
-	}
-	return 0;
-}
-/*×Ô¶¯¹Ò»ú*/
-DWORD WINAPI ZiDongGuaJi(LPVOID lpParam) {
-	while (1) {
-		if (!appConfigs.ZIDONGGUAJI)continue;
-		Sleep(500);
-	}
-	return 0;
-}
-/*×Óµ¯·ÖÉ¢¿ØÖÆ*/
-DWORD WINAPI HentaiThread(LPVOID lpParam) {
-	while (true)
-	{
-		int weaponEntityid = 0;
-		__int64 weaponEntityPoint = 0;
-		readMem(gamePID, MySelfPoint + m_latestPrimaryWeapons, 4, &weaponEntityid);
-		weaponEntityid &= 0xFFFF;
-		if (weaponEntityid > 0 && weaponEntityid < 65535) {
-			readMem(gamePID, EntityListPoint + (weaponEntityid << 5), 8, &weaponEntityPoint);
-		}
-		float w = 0.f;
-		writeMem(gamePID, weaponEntityPoint + m_flWeaponSpread1, 4, &w);
-		writeMem(gamePID, weaponEntityPoint + m_flWeaponSpread2, 4, &w);
-		//float bulletSpeed = 0;
-		//readMem(gameHandle, weaponEntityPoint + m_flBulletSpeed, sizeof(float), &bulletSpeed);
-		//printf("SPEED: %f\n", bulletSpeed);
-		usleep(10);
-	}
-	return 0;
-}
-DWORD WINAPI MouseThread(LPVOID lpParam) {
-	while (true) {
-		Sleep(100);
+		apexEntityList = tempEntityList;//åŒæ­¥å®ç‰©ä¿¡æ¯
 	}
 	return 0;
 }
@@ -409,7 +252,7 @@ DWORD WINAPI StartDraw(LPVOID lpParam) {
 		MessageBoxW(NULL, str, L"Error", NULL);
 	}
 }
-/*¶ÁÈ¡ÓÎÏ·ÎÄ¼ş*/
+/*è¯»å–æ¸¸æˆæ–‡ä»¶*/
 bool check_version() {
 	// Sanity check the image base address...
 	if (hGameModule == 0 || (hGameModule & 0xfff) != 0) {
@@ -482,4 +325,22 @@ bool check_version() {
 	}
 
 	return false;
+}
+
+DWORD WINAPI RecoilControlThread(LPVOID lpParam) {
+	char* mySelfData = (char*)malloc(0x44b8 + 160);
+	while (true) {
+		if (!appConfigs.RecoilControl) {
+			Sleep(100);
+			continue;
+		}
+		readMem(gamePID, MySelfPoint, 0x44b8 + 160, mySelfData);
+		Vec3D punch = *(Vec3D*)&mySelfData[m_vecPunchWeapon_Angle];
+		if (punch.x != 0 || punch.y != 0) {
+			Vec3D zeroPunch = { 0.f, 0.f, 0.f };
+			writeVec3D(MySelfPoint + m_vecPunchWeapon_Angle, &zeroPunch);
+		}
+		usleep(1000);
+	}
+	return 0;
 }

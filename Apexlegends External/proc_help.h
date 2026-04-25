@@ -15,53 +15,53 @@
 bool check_version();
 void set_random_title();
 
-//ÓÎÏ·×´Ì¬
-#define TimeDateStamp1				0x5fc7d976// Ê±¼ä´Á
-#define CheckSum1					0x22// Ğ£ÑéºÍ
-#define rotation					57.295779513082f//»Ø×ª
-#define ClientState					0x1281d00// ¿Í»§¶Ë×´Ì¬
-#define SignonState					0x1281d98// µÇÂ½×´Ì¬
-#define LevelName					0x1281eb0// ÓÎÏ·°æ±¾
+//æ¸¸æˆçŠ¶æ€
+#define TimeDateStamp1				0x5fc7d976// æ—¶é—´æˆ³
+#define CheckSum1					0x22// æ ¡éªŒå’Œ
+#define rotation					57.295779513082f//å›è½¬
+#define ClientState					0x1281d00// å®¢æˆ·ç«¯çŠ¶æ€
+#define SignonState					0x1281d98// ç™»é™†çŠ¶æ€
+#define LevelName					0x1281eb0// æ¸¸æˆç‰ˆæœ¬
 
 
-#define cl_entitylist				0x18c62f8//0x18cdce8//0x18c6928  Íæ¼ÒÁĞ±í
-#define LocalPlayer					0x1c75558//0x1198fc8//0x1c7cf28//0x18c6928  ±¾µØÍæ¼Ò ÊÇLocalPlayer!!!!!!
-#define OFFSET_ViewRender			0x4076fc0//0x407dff8//0x407def8//0x4072958  äÖÈ¾ÊÓÍ¼
-#define OFFSET_ViewMatrix			0x1b3bd0//0x1b3bd0   ¾ØÕóÊÓÍ¼
-//ÓÎÏ·¸üĞÂÁËĞèÒªĞŞ¸ÄÉÏÃæµÄÆ«ÒÆ,ÏÂÃæ±È½ÏÉÙ¸üĞÂ
+#define cl_entitylist				0x18c62f8//0x18cdce8//0x18c6928  ç©å®¶åˆ—è¡¨
+#define LocalPlayer					0x1c75558//0x1198fc8//0x1c7cf28//0x18c6928  æœ¬åœ°ç©å®¶ æ˜¯LocalPlayer!!!!!!
+#define OFFSET_ViewRender			0x4076fc0//0x407dff8//0x407def8//0x4072958  æ¸²æŸ“è§†å›¾
+#define OFFSET_ViewMatrix			0x1b3bd0//0x1b3bd0   çŸ©é˜µè§†å›¾
+//æ¸¸æˆæ›´æ–°äº†éœ€è¦ä¿®æ”¹ä¸Šé¢çš„åç§»,ä¸‹é¢æ¯”è¾ƒå°‘æ›´æ–°
 //////////////////////////////////////////////////////////////////////////
-#define m_iSignifierName			0x0580//0x05e0//0x0560 ÀàĞÍÃû player prop_survival
-#define m_customScriptInt			0x1618//0x1688//0x1608 ItemÀà±ğË÷Òı
-#define OFFSET_BONES				0x0f38//0x0f98//0xf18  m_bConstrainBetweenEndpoints ¹Ç÷À
-#define m_ModelName					0x0030//0x0a40  m_ModelName Ä£ĞÍÃû³Æ
-//Íæ¼ÒĞÅÏ¢
-#define m_vecAbsOrigin				0x14C//0x144  absÔ­µã
-#define armorType					0x4274//0x432c//×°¼×ÀàĞÍ
-#define helmetType					0x4270//0x4328//Í·¿øÀàĞÍ
-#define OFFSET_VIEWANGLE			0x2470//0x2528//0x24A0  m_ammoPoolCapacity - 0x14   ÊÓÍ¼½Ç¶È
-//#define OFFSET_CAMERAPOS			0x1EF0//0x1E6C  ÉãÏñ»ú	40 57 48 83 EC 20 F3 0F 10 0A 48 8B F9 0F 2E 89
-#define OFFSET_BREATH_ANGLES		OFFSET_VIEWANGLE - 0x10//0x24A0 - 0x10  ºôÎü½Ç¶È
-#define m_iHealth					0x0440//0x04a0//0x420  ÑªÁ¿
-#define m_iMaxHealth				0x0578//0x05d8//0x0558  ×î´óÑªÁ¿
-#define m_shieldHealth				0x0170// »¤¶ÜÖµ
-#define m_shieldHealthMax			0x0174//0x16c ×î´ó»¤¶ÜÖµ
-#define m_iTeamNum					0x0450//0x430 ÍÅ¶Ó±êÊ¶		97µÄÊ±ºòÊÇµçÄÔÈË
-#define m_lifeState					0x0798//0x07f8//0x0778 ´æ»î×´Ì¬
-#define m_bleedoutState				0x25f0//0x26b0//0x2620 Á÷Ñª×´Ì¬
-#define m_bleedoutStartTime			0x25f4//0x262c// Á÷ÑªÊ±¼ä
-#define m_vecVelocity				0x0484//0x04e4//0x0464 ËÙ¶È
-#define m_latestPrimaryWeapons		0x19ec//0x1a8c//0x1a0c µ±Ç°ÎäÆ÷
-#define m_vecPunchWeapon_Angle		0x2390//0x2450//0x23C8  ºó×øÁ¦
-#define m_fIsSprinting				0x28ac//0x28cc // ³å´Ì
-#define lastVisibleTime				0x1A4C//0x1A6C// ¿ÉÊÓÊ±¼äºÍ
+#define m_iSignifierName			0x0580//0x05e0//0x0560 ç±»å‹å player prop_survival
+#define m_customScriptInt			0x1618//0x1688//0x1608 Itemç±»åˆ«ç´¢å¼•
+#define OFFSET_BONES				0x0f38//0x0f98//0xf18  m_bConstrainBetweenEndpoints éª¨éª¼
+#define m_ModelName					0x0030//0x0a40  m_ModelName æ¨¡å‹åç§°
+//ç©å®¶ä¿¡æ¯
+#define m_vecAbsOrigin				0x14C//0x144  absåŸç‚¹
+#define armorType					0x4274//0x432c//è£…ç”²ç±»å‹
+#define helmetType					0x4270//0x4328//å¤´ç›”ç±»å‹
+#define OFFSET_VIEWANGLE			0x2470//0x2528//0x24A0  m_ammoPoolCapacity - 0x14   è§†å›¾è§’åº¦
+//#define OFFSET_CAMERAPOS			0x1EF0//0x1E6C  æ‘„åƒæœº	40 57 48 83 EC 20 F3 0F 10 0A 48 8B F9 0F 2E 89
+#define OFFSET_BREATH_ANGLES		OFFSET_VIEWANGLE - 0x10//0x24A0 - 0x10  å‘¼å¸è§’åº¦
+#define m_iHealth					0x0440//0x04a0//0x420  è¡€é‡
+#define m_iMaxHealth				0x0578//0x05d8//0x0558  æœ€å¤§è¡€é‡
+#define m_shieldHealth				0x0170// æŠ¤ç›¾å€¼
+#define m_shieldHealthMax			0x0174//0x16c æœ€å¤§æŠ¤ç›¾å€¼
+#define m_iTeamNum					0x0450//0x430 å›¢é˜Ÿæ ‡è¯†		97çš„æ—¶å€™æ˜¯ç”µè„‘äºº
+#define m_lifeState					0x0798//0x07f8//0x0778 å­˜æ´»çŠ¶æ€
+#define m_bleedoutState				0x25f0//0x26b0//0x2620 æµè¡€çŠ¶æ€
+#define m_bleedoutStartTime			0x25f4//0x262c// æµè¡€æ—¶é—´
+#define m_vecVelocity				0x0484//0x04e4//0x0464 é€Ÿåº¦
+#define m_latestPrimaryWeapons		0x19ec//0x1a8c//0x1a0c å½“å‰æ­¦å™¨
+#define m_vecPunchWeapon_Angle		0x2390//0x2450//0x23C8  åååŠ›
+#define m_fIsSprinting				0x28ac//0x28cc // å†²åˆº
+#define lastVisibleTime				0x1A4C//0x1A6C// å¯è§†æ—¶é—´å’Œ
 #define m_nSkin						0x0e88
-//ÎäÆ÷ĞÅÏ¢
-#define m_flProjectileSpeed			0x1ea8//0x1e1c  ×Óµ¯ËÙ¶È
-#define m_flProjectileScale			0x1eb0//×Óµ¯ÖØÁ¦  m_flProjectileSpeed + 0x8
-#define m_ammoInClip				0x16b4//0x1684Int µ¯¼Ğ×Óµ¯Êı
-#define m_bInReload					0x16ca//0x164a// »»µ¯¼Ğ bool
-#define m_discarded					0x16c9//±»¶ªÆúµÄ bool
-#define m_weaponIsCharging			0x17f5//³äµç
+//æ­¦å™¨ä¿¡æ¯
+#define m_flProjectileSpeed			0x1ea8//0x1e1c  å­å¼¹é€Ÿåº¦
+#define m_flProjectileScale			0x1eb0//å­å¼¹é‡åŠ›  m_flProjectileSpeed + 0x8
+#define m_ammoInClip				0x16b4//0x1684Int å¼¹å¤¹å­å¼¹æ•°
+#define m_bInReload					0x16ca//0x164a// æ¢å¼¹å¤¹ bool
+#define m_discarded					0x16c9//è¢«ä¸¢å¼ƒçš„ bool
+#define m_weaponIsCharging			0x17f5//å……ç”µ
 #define m_skinOverride				0x1750
 #define m_skinOverrideIsValid		0x1754
 #define m_flWeaponSpread1			0x1780//0x1370
@@ -70,10 +70,10 @@ void set_random_title();
 
 
 
-//==ÎŞÓÃµÄ
-#define GlobalVars					0x1281a00// È«¾Ö±äÁ¿
-//#define LocalEntityHandle			0x11b2278//0x1191ebc// LocalEntityHandle Ã»ÓÃµÄ
-#define m_iName						0x0589// Ãû³Æ±êÊ¶		125780153691248µÄÊ±ºòÊÇÍæ¼Ò
+//==æ— ç”¨çš„
+#define GlobalVars					0x1281a00// å…¨å±€å˜é‡
+//#define LocalEntityHandle			0x11b2278//0x1191ebc// LocalEntityHandle æ²¡ç”¨çš„
+#define m_iName						0x0589// åç§°æ ‡è¯†		125780153691248çš„æ—¶å€™æ˜¯ç©å®¶
 #define m_vecAbsVelocity			0x140
 #define m_renderMouse				0x10
 #define m_latestNonOffhandWeapons	0x1a1c//0x170c
@@ -88,56 +88,47 @@ void set_random_title();
 typedef struct __ColorStruct {
 	unsigned int ShiShi;
 	unsigned int ShengQi;
-	unsigned int XiYou;//Ï¡ÓĞ
-	unsigned int GaoJi;//¸ß¼¶
-	unsigned int PuTong;//ÆÕÍ¨
-	unsigned int NengLiang;//ÄÜÁ¿
-	unsigned int ZhongXing;//ÖØĞÍ
-	unsigned int SanDan;//É¢µ¯
-	unsigned int QingXing;//ÇáĞÍ
+	unsigned int XiYou;//ç¨€æœ‰
+	unsigned int GaoJi;//é«˜çº§
+	unsigned int PuTong;//æ™®é€š
+	unsigned int NengLiang;//èƒ½é‡
+	unsigned int ZhongXing;//é‡å‹
+	unsigned int SanDan;//æ•£å¼¹
+	unsigned int QingXing;//è½»å‹
 } ColorStruct;
 
-typedef struct __AppConfigs {//²Ëµ¥½á¹¹Ìå
+typedef struct __AppConfigs {//èœå•ç»“æ„ä½“
 	bool MenuStatus;//  1
 	bool FangKuang;//  2
 	float TouShiFanWei;//  3
-	bool GuGeTouShi;//¹Ç÷ÀÍ¸ÊÓ  4
-	bool WuPingTouShi;//ÎïÆ·Í¸ÊÓ  5
-	float WuPingFanWei;//ÎïÆ··¶Î§  6
-	bool QiangXieTouShi;//Ç¹ĞµÍ¸ÊÓ  7
-	bool ZiDanTouShi;//×Óµ¯Í¸ÊÓ  8
-	bool FangJuTouShi;//·À¾ßÍ¸ÊÓ  9
-	bool PeiJianTouShi;//Åä¼şÍ¸ÊÓ  10
-	bool ZhongYaoWuZi;//ÖØÒªÎï×Ê  11
-	bool ZiDongMiaoZhun;//×Ô¶¯Ãé×¼ 12
-	float ZiMiaoFanWei;//×ÔÃé·¶Î§  13
-	int MiaoZhunReJian;//Ãé×¼ÈÈ¼ü  14
-	bool XianShiZhaZhu;//ÏÔÊ¾Õ¨Öé  15
-	bool KaiFaZheXuanXiang;//ON·¢ÕßÑ¡Ïî  16
-
-	bool GUGETOUSHI;
-	bool ZIDONGGUAJI;
+	bool GuGeTouShi;//éª¨éª¼é€è§†  4
+	bool WuPingTouShi;//ç‰©å“é€è§†  5
+	float WuPingFanWei;//ç‰©å“èŒƒå›´  6
+	bool PeiJianTouShi;//é…ä»¶é€è§†  7
+	bool XianShiZhaZhu;//æ˜¾ç¤ºç‚¸ç   8
+	bool KaiFaZheXuanXiang;//å¼€å‘è€…é€‰é¡¹  9
+	bool RecoilControl;//åååŠ›æ§åˆ¶  10
 } AppConfigs;
-/*ÎïÆ·ĞÅÏ¢name,color*/
+/*ç‰©å“ä¿¡æ¯name,color*/
 typedef struct ItemInfo {
 	const char* name;
 	unsigned int color;
 } ApexItem;
 /**
- * ÊµÎïĞÅÏ¢½á¹¹Ìå{point,type,flag,name,apexName,color,zc,distance,item,WeaponName,pName,armonum,visabletime}
+ * å®ç‰©ä¿¡æ¯ç»“æ„ä½“{point,type,flag,name,apexName,color,zc,distance,item,WeaponName,pName,armonum,visabletime}
  */
 typedef struct EntityStruct {
-	__int64 point;//1 µØÖ·
-	int type; // 0-item 1-player  ÀàĞÍ
+	__int64 point;//1 åœ°å€
+	int type; // 0-item 1-player  ç±»å‹
 	int flag;//3
 	char* ModelName;//4
-	const char* apexName;//5  prop_survival playerÕâĞ©
+	const char* apexName;//5  prop_survival playerè¿™äº›
 	unsigned int color;//6
-	int zc;//7  listÖĞµÄĞòºÅ
+	int zc;//7  listä¸­çš„åºå·
 	int distance;//8
-	ApexItem item;//9  ÎïÆ·ÑÕÉ«
-	const char* WeaponName;//10 ÎäÆ÷Ãû³Æ
-	__int64 pName;//11  rÈËÎïêÇ³ÆµÄµØÖ·
+	ApexItem item;//9  ç‰©å“é¢œè‰²
+	const char* WeaponName;//10 æ­¦å™¨åç§°
+	__int64 pName;//11  räººç‰©æ˜µç§°çš„åœ°å€
 	//int bleedout;
 	int armonum;//12
 	float visabletime;//13
@@ -208,17 +199,17 @@ extern bool aimThreadStop;
 extern HANDLE hAimThread;
 extern __int64 aimEntity;
 
-extern int Ñ°Ñª[3][16];
-extern int Ö±²¼[3][16];
-extern int ÃüÂö[3][16];
-extern int Ì½Â·[3][16];
-extern int ¶¯Á¦[3][16];
+extern int å¯»è¡€[3][16];
+extern int ç›´å¸ƒ[3][16];
+extern int å‘½è„‰[3][16];
+extern int æ¢è·¯[3][16];
+extern int åŠ¨åŠ›[3][16];
 
-extern int ¶ñÁé[3][16];
-extern int °à¼Ó[3][16];
-extern int ÇÖÊ´[3][16];
-extern int »ÃÏó[3][16];
-extern int »ªÉ­[3][16];
+extern int æ¶çµ[3][16];
+extern int ç­åŠ [3][16];
+extern int ä¾µèš€[3][16];
+extern int å¹»è±¡[3][16];
+extern int åæ£®[3][16];
 
 DWORD GetProcessIDByName(const char* pName);
 void rand_str(char* str, const int len);
@@ -235,75 +226,75 @@ void Print_Memory(const unsigned char* start, unsigned int length);
 enum Bones : int {
 	head = 12,
 	neck = 11,
-	chest = 7,//ĞØ
-	abdomen = 6,//¸¹²¿
-	ŒÅ = 5,
+	chest = 7,//èƒ¸
+	abdomen = 6,//è…¹éƒ¨
+	å±Œ = 5,
 
-	ÃüÂö×ó¼ç = 40, // +1
-	ÃüÂöÓÒ¼ç = 15, // +1
-	ÃüÂö×óËø¹Ç = 38, // ×ó¼ç - 2
-	ÃüÂöÓÒËø¹Ç = 13, // ÓÒ¼ç - 2
-	ÃüÂö×ó±Û = 41, // ×ó¼ç + 1
-	ÃüÂö×ó±Û1 = 43, // Ö÷OFF½Ú + 2
-	ÃüÂö×ó±Û2 = 42, // 1OFF½Ú - 1
-	ÃüÂö×ó±Û3 = 44, // 1OFF½Ú + 1
-	ÃüÂö×ó±Û4 = 45, // 3OFF½Ú + 1
-	ÃüÂö×ó±Û5 = 47, // 4OFF½Ú + 2 ÖĞ¼äÓĞ¸öOFF½Ú
-	ÃüÂöÓÒ±Û = 16, // ÓÒ¼ç + 1
-	ÃüÂöÓÒ±Û1 = 18, // Ö÷OFF½Ú + 2
-	ÃüÂöÓÒ±Û2 = 17, // 1OFF½Ú -1
-	ÃüÂöÓÒ±Û3 = 19, // 1OFF½Ú + 1
-	ÃüÂöÓÒ±Û4 = 20, // 3OFF½Ú + 1
-	ÃüÂöÓÒ±Û5 = 22, // 4OFF½Ú + 2 ÖĞ¼äÓĞ¸öOFF½Ú
-	ÃüÂö×óÏ¥ = 70, // N
-	ÃüÂö×ó½Å = 71, // ×óÏ¥ + 1
-	ÃüÂö×ó½Å1 = 72, // ×ó½Å + 1
-	ÃüÂöÓÒÏ¥ = 65, // N
-	ÃüÂöÓÒ½Å = 66, // ÓÒÏ¥ + 1
-	ÃüÂöÓÒ½Å1 = 67, // ÓÒ½Å + 1
+	å‘½è„‰å·¦è‚© = 40, // +1
+	å‘½è„‰å³è‚© = 15, // +1
+	å‘½è„‰å·¦é”éª¨ = 38, // å·¦è‚© - 2
+	å‘½è„‰å³é”éª¨ = 13, // å³è‚© - 2
+	å‘½è„‰å·¦è‡‚ = 41, // å·¦è‚© + 1
+	å‘½è„‰å·¦è‡‚1 = 43, // ä¸»OFFèŠ‚ + 2
+	å‘½è„‰å·¦è‡‚2 = 42, // 1OFFèŠ‚ - 1
+	å‘½è„‰å·¦è‡‚3 = 44, // 1OFFèŠ‚ + 1
+	å‘½è„‰å·¦è‡‚4 = 45, // 3OFFèŠ‚ + 1
+	å‘½è„‰å·¦è‡‚5 = 47, // 4OFFèŠ‚ + 2 ä¸­é—´æœ‰ä¸ªOFFèŠ‚
+	å‘½è„‰å³è‡‚ = 16, // å³è‚© + 1
+	å‘½è„‰å³è‡‚1 = 18, // ä¸»OFFèŠ‚ + 2
+	å‘½è„‰å³è‡‚2 = 17, // 1OFFèŠ‚ -1
+	å‘½è„‰å³è‡‚3 = 19, // 1OFFèŠ‚ + 1
+	å‘½è„‰å³è‡‚4 = 20, // 3OFFèŠ‚ + 1
+	å‘½è„‰å³è‡‚5 = 22, // 4OFFèŠ‚ + 2 ä¸­é—´æœ‰ä¸ªOFFèŠ‚
+	å‘½è„‰å·¦è† = 70, // N
+	å‘½è„‰å·¦è„š = 71, // å·¦è† + 1
+	å‘½è„‰å·¦è„š1 = 72, // å·¦è„š + 1
+	å‘½è„‰å³è† = 65, // N
+	å‘½è„‰å³è„š = 66, // å³è† + 1
+	å‘½è„‰å³è„š1 = 67, // å³è„š + 1
 
-	Ö±²¼×ó¼ç = 43,
-	Ö±²¼ÓÒ¼ç = 16,
-	Ö±²¼×óÏ¥ = 79,
-	Ö±²¼ÓÒÏ¥ = 74,
+	ç›´å¸ƒå·¦è‚© = 43,
+	ç›´å¸ƒå³è‚© = 16,
+	ç›´å¸ƒå·¦è† = 79,
+	ç›´å¸ƒå³è† = 74,
 
-	Ñ°Ñª×ó¼ç = 49,
-	Ñ°ÑªÓÒ¼ç = 16,
-	Ñ°Ñª×óÏ¥ = 94,
-	Ñ°ÑªÓÒÏ¥ = 90,
+	å¯»è¡€å·¦è‚© = 49,
+	å¯»è¡€å³è‚© = 16,
+	å¯»è¡€å·¦è† = 94,
+	å¯»è¡€å³è† = 90,
 
-	¶ñÁé×ó¼ç = 40,
-	¶ñÁéÓÒ¼ç = 15,
-	¶ñÁé×óÏ¥ = 97,
-	¶ñÁéÓÒÏ¥ = 92,
+	æ¶çµå·¦è‚© = 40,
+	æ¶çµå³è‚© = 15,
+	æ¶çµå·¦è† = 97,
+	æ¶çµå³è† = 92,
 
-	Ì½Â·×ó¼ç = 28,
-	Ì½Â·ÓÒ¼ç = 14,
-	Ì½Â·×óÏ¥ = 77,
-	Ì½Â·ÓÒÏ¥ = 70,
+	æ¢è·¯å·¦è‚© = 28,
+	æ¢è·¯å³è‚© = 14,
+	æ¢è·¯å·¦è† = 77,
+	æ¢è·¯å³è† = 70,
 
-	°à¼Ó×ó¼ç = 44,
-	°à¼ÓÓÒ¼ç = 15,
-	°à¼Ó×óÏ¥ = 87,
-	°à¼ÓÓÒÏ¥ = 82,
+	ç­åŠ å·¦è‚© = 44,
+	ç­åŠ å³è‚© = 15,
+	ç­åŠ å·¦è† = 87,
+	ç­åŠ å³è† = 82,
 
-	ÇÖÊ´×ó¼ç = 38,
-	ÇÖÊ´ÓÒ¼ç = 14,
-	ÇÖÊ´×óÏ¥ = 81,
-	ÇÖÊ´ÓÒÏ¥ = 76,
+	ä¾µèš€å·¦è‚© = 38,
+	ä¾µèš€å³è‚© = 14,
+	ä¾µèš€å·¦è† = 81,
+	ä¾µèš€å³è† = 76,
 
-	»ÃÏó×ó¼ç = 41,
-	»ÃÏóÓÒ¼ç = 14,
-	»ÃÏó×óÏ¥ = 91,
-	»ÃÏóÓÒÏ¥ = 86,
+	å¹»è±¡å·¦è‚© = 41,
+	å¹»è±¡å³è‚© = 14,
+	å¹»è±¡å·¦è† = 91,
+	å¹»è±¡å³è† = 86,
 
-	¶¯Á¦×ó¼ç = 44, // 44
-	¶¯Á¦ÓÒ¼ç = 15,
-	¶¯Á¦×óÏ¥ = 92, // 92
-	¶¯Á¦ÓÒÏ¥ = 82, // 82
+	åŠ¨åŠ›å·¦è‚© = 44, // 44
+	åŠ¨åŠ›å³è‚© = 15,
+	åŠ¨åŠ›å·¦è† = 92, // 92
+	åŠ¨åŠ›å³è† = 82, // 82
 
-	»ªÉ­×ó¼ç = 69,
-	»ªÉ­ÓÒ¼ç = 44,
-	»ªÉ­×óÏ¥ = 116, // 92
-	»ªÉ­ÓÒÏ¥ = 110, // 82
+	åæ£®å·¦è‚© = 69,
+	åæ£®å³è‚© = 44,
+	åæ£®å·¦è† = 116, // 92
+	åæ£®å³è† = 110, // 82
 };

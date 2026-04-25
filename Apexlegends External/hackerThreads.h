@@ -9,10 +9,7 @@
 
 DWORD WINAPI InfoThread(LPVOID lpParam);
 DWORD WINAPI EntityManager(LPVOID lpParam);
-DWORD WINAPI SuperAim(LPVOID lpParam);
 DWORD WINAPI StartDraw(LPVOID lpParam);
-DWORD WINAPI HentaiThread(LPVOID lpParam);
-
-DWORD WINAPI ZiDongGuaJi(LPVOID lpParam);
+DWORD WINAPI RecoilControlThread(LPVOID lpParam);
 
 

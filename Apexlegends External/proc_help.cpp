@@ -8,32 +8,32 @@
 #include "imgui/imgui.h"
 #include "hackerThreads.h"
 
-ColorStruct colors;//ÎïÆ·ÑÕÉ«½á¹¹Ìå
-AppConfigs appConfigs;//²Ëµ¥
-int menu_zuobian;//×ó±ß
-int menu_dingbian;//¶¥±ß
-int menu_kuan;//¿í
-int menu_gao;//¸ß
-int menu_hangju;//ĞĞ¾à
+ColorStruct colors;//ç‰©å“é¢œè‰²ç»“æ„ä½“
+AppConfigs appConfigs;//èœå•
+int menu_zuobian;//å·¦è¾¹
+int menu_dingbian;//é¡¶è¾¹
+int menu_kuan;//å®½
+int menu_gao;//é«˜
+int menu_hangju;//è¡Œè·
 int menu_select;
-int menu_size;//´óĞ¡
-int menu_fenge;//·Ö¸ô
+int menu_size;//å¤§å°
+int menu_fenge;//åˆ†éš”
 int nengnenglvse;
 int nengnenglanse;
 std::hash_map<int, ApexItem> entityNames;
-HANDLE hAimThread;//Ãé×¼Ïß³Ì¾ä±ú
+HANDLE hAimThread;//ç„å‡†çº¿ç¨‹å¥æŸ„
 
-int Ñ°Ñª[3][16] = {};
-int Ö±²¼[3][16] = {};
-int ÃüÂö[3][16] = {};
-int Ì½Â·[3][16] = {};
-int ¶¯Á¦[3][16] = {};
+int å¯»è¡€[3][16] = {};
+int ç›´å¸ƒ[3][16] = {};
+int å‘½è„‰[3][16] = {};
+int æ¢è·¯[3][16] = {};
+int åŠ¨åŠ›[3][16] = {};
 
-int ¶ñÁé[3][16] = {};
-int °à¼Ó[3][16] = {};
-int ÇÖÊ´[3][16] = {};
-int »ÃÏó[3][16] = {};
-int »ªÉ­[3][16] = {};
+int æ¶çµ[3][16] = {};
+int ç­åŠ [3][16] = {};
+int ä¾µèš€[3][16] = {};
+int å¹»è±¡[3][16] = {};
+int åæ£®[3][16] = {};
 
 typedef struct __KeyBoardHookStruct {
 	int vk_Code;
@@ -49,7 +49,7 @@ LRESULT CALLBACK keyboardHook(_In_  int nCode, _In_ WPARAM wParam, _In_ LPARAM l
 DWORD WINAPI KeyBoardHookThread(LPVOID lpParam);
 
 HHOOK keyHook = 0;
-/*ÓÃ»§²ãÃæ»ñÈ¡Èí¼şpid*/
+/*ç”¨æˆ·å±‚é¢è·å–è½¯ä»¶pid*/
 DWORD GetProcessIDByName(const char* pName) {
 	HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
 	if (INVALID_HANDLE_VALUE == hSnapshot) {
@@ -73,8 +73,8 @@ void initColor() {
 			  ImColor({255, 255, 255}), ImColor({197, 219, 70}), ImColor({111, 205, 168}), ImColor({106, 221, 34}),
 			  ImColor({255, 188, 0}) };
 }
-void initConfig() {//³õÊ¼»¯ĞÅÏ¢
-	appConfigs = { true, false, 300.f, true,  false, 50.f, true, true, true, false, true, true, 150.f, 2, true };
+void initConfig() {//åˆå§‹åŒ–ä¿¡æ¯
+	appConfigs = { true, false, 300.f, true,  false, 50.f, true, true, false, true };
 	DWORD tid = 0;
 	HANDLE tHandle = CreateThread(NULL, 0, KeyBoardHookThread, 0, 0, &tid);
 	CloseHandle(tHandle);
@@ -83,7 +83,7 @@ void initConfig() {//³õÊ¼»¯ĞÅÏ¢
 DWORD WINAPI KeyBoardHookThread(LPVOID lpParam) {
 	keyHook = SetWindowsHookEx(WH_KEYBOARD_LL, keyboardHook, 0, 0);
 	if (keyHook == 0) {
-		MessageBoxA(NULL, "°²×°¼üÅÌ¹³×ÓÊ§°Ü", NULL, 0);
+		MessageBoxA(NULL, "å®‰è£…é”®ç›˜é’©å­å¤±è´¥", NULL, 0);
 		return 0;
 	}
 	MSG msg;
@@ -107,7 +107,7 @@ LRESULT CALLBACK keyboardHook(_In_ int nCode, _In_ WPARAM wParam, _In_ LPARAM lP
 			appConfigs.FangKuang = !appConfigs.FangKuang;
 			break;
 		case VK_F10:
-			appConfigs.GUGETOUSHI = !appConfigs.GUGETOUSHI;
+			appConfigs.GuGeTouShi = !appConfigs.GuGeTouShi;
 			break;
 		case VK_F2:
 			if (appConfigs.TouShiFanWei >= 1000) {
@@ -130,16 +130,13 @@ LRESULT CALLBACK keyboardHook(_In_ int nCode, _In_ WPARAM wParam, _In_ LPARAM lP
 			appConfigs.PeiJianTouShi = !appConfigs.PeiJianTouShi;
 			break;
 		case VK_F6:
-			appConfigs.ZiDongMiaoZhun = !appConfigs.ZiDongMiaoZhun;
+			appConfigs.RecoilControl = !appConfigs.RecoilControl;
 			break;
 		case VK_F7:
 			appConfigs.XianShiZhaZhu = !appConfigs.XianShiZhaZhu;
 			break;
 		case VK_F12:
 			appConfigs.KaiFaZheXuanXiang = !appConfigs.KaiFaZheXuanXiang;
-			break;
-		case VK_F9:
-			appConfigs.ZIDONGGUAJI = !appConfigs.ZIDONGGUAJI;
 			break;
 		case VK_HOME:
 			appConfigs.MenuStatus = !appConfigs.MenuStatus;
@@ -169,11 +166,8 @@ void startThreads() {
 	CloseHandle(tHandle);
 	tHandle = CreateThread(NULL, 0, EntityManager, 0, 0, &tid);
 	CloseHandle(tHandle);
-	//tHandle = CreateThread(NULL, 0, HentaiThread, 0, 0, &tid);
-	//CloseHandle(tHandle);
-	//tHandle = CreateThread(NULL, 0, ZiDongGuaJi, 0, 0, &tid);
-	//CloseHandle(tHandle);
-	hAimThread = CreateThread(NULL, 0, SuperAim, 0, 0, &tid);
+	tHandle = CreateThread(NULL, 0, RecoilControlThread, 0, 0, &tid);
+	CloseHandle(tHandle);
 }
 
 void rand_str(char* str, const int len) {
@@ -269,64 +263,64 @@ void Print_Memory(const unsigned char* start, unsigned int length) {
 void initEntityNames() {
 	entityNames[1] = { u8"KRABER", colors.ShiShi };
 	//entityNames[2] = { u8"MASTIFF", colors.ShiShi };
-	//entityNames[3] = { u8"¹şÎÖ¿Ë", colors.ShiShi };
+	//entityNames[3] = { u8"å“ˆæ²ƒå…‹", colors.ShiShi };
 	entityNames[4] = { u8"L-STAR", colors.NengLiang };
-	//entityNames[5] = { u8"¹şÎÖ¿Ë[½ğ]", colors.ShiShi };
+	//entityNames[5] = { u8"å“ˆæ²ƒå…‹[é‡‘]", colors.ShiShi };
 	//entityNames[6] = { u8"HAVOC", colors.NengLiang };
 	//entityNames[7] = { u8"HAVOC", colors.NengLiang };
 	entityNames[8] = { u8"DEVOTION", colors.NengLiang };
 	//entityNames[9] = { u8"HAVOC", colors.NengLiang };
 	//entityNames[10] = { u8"TRIPLE TAKE", colors.ZhongXing };
 	//entityNames[12] = { u8"VK-47", colors.ZhongXing };
-	//entityNames[13] = { u8"G7¾Ñ»÷Ç¹", colors.QingXing };
-	//entityNames[15] = { u8"×ª»»Õß³å·æÇ¹", colors.QingXing };
+	//entityNames[13] = { u8"G7ç‹™å‡»æª", colors.QingXing };
+	//entityNames[15] = { u8"è½¬æ¢è€…å†²é”‹æª", colors.QingXing };
 	//entityNames[16] = { u8"HEMLOK", colors.ZhongXing };
-	entityNames[17] = { u8"R99³å·æÇ¹", colors.QingXing };
-	//entityNames[18] = { u8"ÁÔÊŞ³å·æÇ¹", colors.ZhongXing };
-	//entityNames[19] = { u8"Ç±Ï®³å·æÇ¹[½ğ]", colors.ShiShi };
+	entityNames[17] = { u8"R99å†²é”‹æª", colors.QingXing };
+	//entityNames[18] = { u8"çŒå…½å†²é”‹æª", colors.ZhongXing };
+	//entityNames[19] = { u8"æ½œè¢­å†²é”‹æª[é‡‘]", colors.ShiShi };
 	//entityNames[20] = { u8"G7", colors.ZhongXing };
 	//entityNames[22] = { u8"ALTERANTOR", colors.ShiShi };
 	entityNames[23] = { u8"R301", colors.QingXing };
-	//entityNames[28] = { u8"ÄªÉ£±È¿Ë", colors.SanDan };
+	//entityNames[28] = { u8"è«æ¡‘æ¯”å…‹", colors.SanDan };
 	entityNames[26] = { u8"R-99", colors.ShiShi };
 	//entityNames[25] = { u8"EVA-8", colors.SanDan };
 	//entityNames[30] = { u8"PROWLER", colors.ZhongXing };
-	//entityNames[31] = { u8"ÎŞµĞ×óÂÖ[½ğ]", colors.ShiShi };
+	//entityNames[31] = { u8"æ— æ•Œå·¦è½®[é‡‘]", colors.ShiShi };
 	entityNames[32] = { u8"VOLT SMG", colors.NengLiang };
 	entityNames[33] = { u8"VOLT SMG", colors.QingXing };
 	//entityNames[34] = { u8"LONG BOW", colors.QingXing };
 	//entityNames[35] = { u8"LONG BOW", colors.QingXing };
 	//entityNames[36] = { u8"CHARGE", colors.QingXing };
 
-	//entityNames[37] = { u8"ÇáĞÍµ¯Ò©", colors.QingXing };
+	//entityNames[37] = { u8"è½»å‹å¼¹è¯", colors.QingXing };
 	entityNames[38] = { u8"M600", colors.ZhongXing };
-	//entityNames[39] = { u8"ö±µ¯Ç¹µ¯Ò©", colors.SanDan };
+	//entityNames[39] = { u8"éœ°å¼¹æªå¼¹è¯", colors.SanDan };
 	entityNames[40] = { u8"R301", colors.QingXing };
 
-	//entityNames[42] = { u8"·ï»Ë", colors.ShengQi };
-	//entityNames[43] = { u8"´ó¼±¾ÈÏä", colors.ShengQi };
+	//entityNames[42] = { u8"å‡¤å‡°", colors.ShengQi };
+	//entityNames[43] = { u8"å¤§æ€¥æ•‘ç®±", colors.ShengQi };
 	//entityNames[44] = { u8"EVA-8", colors.ShengQi };
-	//entityNames[45] = { u8"´ó»¤¶Üµç³Ø", colors.ShengQi };
-	//entityNames[46] = { u8"Ğ¡»¤¶Üµç³Ø", colors.ShengQi };
+	//entityNames[45] = { u8"å¤§æŠ¤ç›¾ç”µæ± ", colors.ShengQi };
+	//entityNames[46] = { u8"å°æŠ¤ç›¾ç”µæ± ", colors.ShengQi };
 
-	//entityNames[47] = { u8"Í· lv.1", colors.PuTong };
-	//entityNames[48] = { u8"Í· lv.2", colors.GaoJi };
+	//entityNames[47] = { u8"å¤´ lv.1", colors.PuTong };
+	//entityNames[48] = { u8"å¤´ lv.2", colors.GaoJi };
 	//entityNames[49] = { u8"PEACE KEEPER", colors.ShiShi };
-	//entityNames[50] = { u8"MOZAMBIQUE", colors.ShiShi };//Í· lv.4
+	//entityNames[50] = { u8"MOZAMBIQUE", colors.ShiShi };//å¤´ lv.4
 
-	//entityNames[51] = { u8"¼× lv.1", colors.PuTong };
+	//entityNames[51] = { u8"ç”² lv.1", colors.PuTong };
 	//entityNames[52] = { u8"WINGMAN", colors.GaoJi };
-	//entityNames[53] = { u8"¼× lv.3", colors.ShiShi };
-	//entityNames[54] = { u8"¼× lv.4", colors.ShiShi };
+	//entityNames[53] = { u8"ç”² lv.3", colors.ShiShi };
+	//entityNames[54] = { u8"ç”² lv.4", colors.ShiShi };
 
-	//entityNames[55] = { u8"¶Ü lv.1", colors.PuTong };
+	//entityNames[55] = { u8"ç›¾ lv.1", colors.PuTong };
 	//entityNames[56] = { u8"P2020", colors.QingXing };
-	//entityNames[57] = { u8"¶Ü lv.3", colors.ShengQi };
+	//entityNames[57] = { u8"ç›¾ lv.3", colors.ShengQi };
 	//entityNames[58] = { u8"RE-45", colors.ShiShi };
 
-	//entityNames[59] = { u8"°ü lv.1", colors.PuTong };
+	//entityNames[59] = { u8"åŒ… lv.1", colors.PuTong };
 	//entityNames[60] = { u8"SENTINEL", colors.GaoJi };
-	//entityNames[61] = { u8"°ü lv.3", colors.ShiShi };
+	//entityNames[61] = { u8"åŒ… lv.3", colors.ShiShi };
 	//entityNames[62] = { u8"LIGHT", colors.ShiShi };
 
 	//entityNames[63] = { u8"ENERGY", colors.NengLiang };
@@ -354,15 +348,15 @@ void initEntityNames() {
 	entityNames[84] = { u8"EVO SHILED LV.3", colors.GaoJi };*/
 	//entityNames[85] = { u8"EVO SHILED LV.4", colors.ShiShi };
 
-	//entityNames[86] = { u8"KNOWDOWN S lv.1", colors.PuTong }; //ÄÜÁ¿À©ÈİLv.1
+	//entityNames[86] = { u8"KNOWDOWN S lv.1", colors.PuTong }; //èƒ½é‡æ‰©å®¹Lv.1
 	//entityNames[87] = { u8"KNOWDOWN S lv.2", colors.GaoJi };
 	//entityNames[88] = { u8"KNOWDOWN S lv.3", colors.ShengQi };
-	//entityNames[89] = { u8"KNOWDOWN S lv.4", colors.PuTong };//ö±µ¯Ç¹Í·Lv.1
+	//entityNames[89] = { u8"KNOWDOWN S lv.4", colors.PuTong };//éœ°å¼¹æªå¤´Lv.1
 
-	//entityNames[90] = { u8"BACKPACK lv.1", colors.GaoJi };//ö±µ¯Ç¹Í·Lv.2
-	//entityNames[91] = { u8"BACKPACK lv.2", colors.ShengQi };//ö±µ¯Ç¹Í·Lv.3
-	//entityNames[92] = { u8"BACKPACK lv.3", colors.ShengQi };//Ç¹Æ¨¹ÉLv.1
-	entityNames[93] = { u8"BACKPACK lv.4", colors.ShiShi };//Ç¹Æ¨¹ÉLv.2
+	//entityNames[90] = { u8"BACKPACK lv.1", colors.GaoJi };//éœ°å¼¹æªå¤´Lv.2
+	//entityNames[91] = { u8"BACKPACK lv.2", colors.ShengQi };//éœ°å¼¹æªå¤´Lv.3
+	//entityNames[92] = { u8"BACKPACK lv.3", colors.ShengQi };//æªå±è‚¡Lv.1
+	entityNames[93] = { u8"BACKPACK lv.4", colors.ShiShi };//æªå±è‚¡Lv.2
 
 	/*entityNames[94] = { u8"THERMITE GRENADE", colors.ShengQi };
 	entityNames[95] = { u8"FRAG GRENADE", colors.PuTong };
@@ -423,344 +417,344 @@ void initEntityNames() {
 }
 
 void initBones() {
-	//Ñ°Ñª
+	//å¯»è¡€
 	{
-		Ñ°Ñª[0][0] = Bones::head;
-		Ñ°Ñª[0][1] = Bones::neck;
-		Ñ°Ñª[0][2] = Bones::chest;
-		Ñ°Ñª[0][3] = Bones::abdomen;
-		Ñ°Ñª[0][4] = Bones::ŒÅ;
+		å¯»è¡€[0][0] = Bones::head;
+		å¯»è¡€[0][1] = Bones::neck;
+		å¯»è¡€[0][2] = Bones::chest;
+		å¯»è¡€[0][3] = Bones::abdomen;
+		å¯»è¡€[0][4] = Bones::å±Œ;
 
-		Ñ°Ñª[1][0] = Bones::Ñ°Ñª×ó¼ç + 7;
-		Ñ°Ñª[1][1] = Bones::Ñ°Ñª×ó¼ç + 5;
-		Ñ°Ñª[1][2] = Bones::Ñ°Ñª×ó¼ç + 4;
-		Ñ°Ñª[1][3] = Bones::Ñ°Ñª×ó¼ç + 2;
-		Ñ°Ñª[1][4] = Bones::Ñ°Ñª×ó¼ç + 3;
-		Ñ°Ñª[1][5] = Bones::Ñ°Ñª×ó¼ç + 1;
-		Ñ°Ñª[1][6] = Bones::Ñ°Ñª×ó¼ç;
-		Ñ°Ñª[1][7] = Bones::Ñ°Ñª×ó¼ç - 2;
+		å¯»è¡€[1][0] = Bones::å¯»è¡€å·¦è‚© + 7;
+		å¯»è¡€[1][1] = Bones::å¯»è¡€å·¦è‚© + 5;
+		å¯»è¡€[1][2] = Bones::å¯»è¡€å·¦è‚© + 4;
+		å¯»è¡€[1][3] = Bones::å¯»è¡€å·¦è‚© + 2;
+		å¯»è¡€[1][4] = Bones::å¯»è¡€å·¦è‚© + 3;
+		å¯»è¡€[1][5] = Bones::å¯»è¡€å·¦è‚© + 1;
+		å¯»è¡€[1][6] = Bones::å¯»è¡€å·¦è‚©;
+		å¯»è¡€[1][7] = Bones::å¯»è¡€å·¦è‚© - 2;
 
-		Ñ°Ñª[1][8] = Bones::Ñ°ÑªÓÒ¼ç - 2;
-		Ñ°Ñª[1][9] = Bones::Ñ°ÑªÓÒ¼ç;
-		Ñ°Ñª[1][10] = Bones::Ñ°ÑªÓÒ¼ç + 1;
-		Ñ°Ñª[1][11] = Bones::Ñ°ÑªÓÒ¼ç + 3;
-		Ñ°Ñª[1][12] = Bones::Ñ°ÑªÓÒ¼ç + 2;
-		Ñ°Ñª[1][13] = Bones::Ñ°ÑªÓÒ¼ç + 4;
-		Ñ°Ñª[1][14] = Bones::Ñ°ÑªÓÒ¼ç + 5;
-		Ñ°Ñª[1][15] = Bones::Ñ°ÑªÓÒ¼ç + 7;
+		å¯»è¡€[1][8] = Bones::å¯»è¡€å³è‚© - 2;
+		å¯»è¡€[1][9] = Bones::å¯»è¡€å³è‚©;
+		å¯»è¡€[1][10] = Bones::å¯»è¡€å³è‚© + 1;
+		å¯»è¡€[1][11] = Bones::å¯»è¡€å³è‚© + 3;
+		å¯»è¡€[1][12] = Bones::å¯»è¡€å³è‚© + 2;
+		å¯»è¡€[1][13] = Bones::å¯»è¡€å³è‚© + 4;
+		å¯»è¡€[1][14] = Bones::å¯»è¡€å³è‚© + 5;
+		å¯»è¡€[1][15] = Bones::å¯»è¡€å³è‚© + 7;
 
-		Ñ°Ñª[2][0] = Bones::Ñ°Ñª×óÏ¥ + 2;
-		Ñ°Ñª[2][1] = Bones::Ñ°Ñª×óÏ¥ + 1;
-		Ñ°Ñª[2][2] = Bones::Ñ°Ñª×óÏ¥;
-		Ñ°Ñª[2][3] = Bones::ŒÅ;
-		Ñ°Ñª[2][4] = Bones::Ñ°ÑªÓÒÏ¥;
-		Ñ°Ñª[2][5] = Bones::Ñ°ÑªÓÒÏ¥ + 1;
-		Ñ°Ñª[2][6] = Bones::Ñ°ÑªÓÒÏ¥ + 2;
+		å¯»è¡€[2][0] = Bones::å¯»è¡€å·¦è† + 2;
+		å¯»è¡€[2][1] = Bones::å¯»è¡€å·¦è† + 1;
+		å¯»è¡€[2][2] = Bones::å¯»è¡€å·¦è†;
+		å¯»è¡€[2][3] = Bones::å±Œ;
+		å¯»è¡€[2][4] = Bones::å¯»è¡€å³è†;
+		å¯»è¡€[2][5] = Bones::å¯»è¡€å³è† + 1;
+		å¯»è¡€[2][6] = Bones::å¯»è¡€å³è† + 2;
 	}
-	//Ö±²¼
+	//ç›´å¸ƒ
 	{
-		Ö±²¼[0][0] = Bones::head;
-		Ö±²¼[0][1] = Bones::neck;
-		Ö±²¼[0][2] = Bones::chest;
-		Ö±²¼[0][3] = Bones::abdomen;
-		Ö±²¼[0][4] = Bones::ŒÅ;
+		ç›´å¸ƒ[0][0] = Bones::head;
+		ç›´å¸ƒ[0][1] = Bones::neck;
+		ç›´å¸ƒ[0][2] = Bones::chest;
+		ç›´å¸ƒ[0][3] = Bones::abdomen;
+		ç›´å¸ƒ[0][4] = Bones::å±Œ;
 
-		Ö±²¼[1][0] = Bones::Ö±²¼×ó¼ç + 7;
-		Ö±²¼[1][1] = Bones::Ö±²¼×ó¼ç + 5;
-		Ö±²¼[1][2] = Bones::Ö±²¼×ó¼ç + 4;
-		Ö±²¼[1][3] = Bones::Ö±²¼×ó¼ç + 2;
-		Ö±²¼[1][4] = Bones::Ö±²¼×ó¼ç + 3;
-		Ö±²¼[1][5] = Bones::Ö±²¼×ó¼ç + 1;
-		Ö±²¼[1][6] = Bones::Ö±²¼×ó¼ç;
-		Ö±²¼[1][7] = Bones::Ö±²¼×ó¼ç - 2;
+		ç›´å¸ƒ[1][0] = Bones::ç›´å¸ƒå·¦è‚© + 7;
+		ç›´å¸ƒ[1][1] = Bones::ç›´å¸ƒå·¦è‚© + 5;
+		ç›´å¸ƒ[1][2] = Bones::ç›´å¸ƒå·¦è‚© + 4;
+		ç›´å¸ƒ[1][3] = Bones::ç›´å¸ƒå·¦è‚© + 2;
+		ç›´å¸ƒ[1][4] = Bones::ç›´å¸ƒå·¦è‚© + 3;
+		ç›´å¸ƒ[1][5] = Bones::ç›´å¸ƒå·¦è‚© + 1;
+		ç›´å¸ƒ[1][6] = Bones::ç›´å¸ƒå·¦è‚©;
+		ç›´å¸ƒ[1][7] = Bones::ç›´å¸ƒå·¦è‚© - 2;
 
-		Ö±²¼[1][8] = Bones::Ö±²¼ÓÒ¼ç - 2;
-		Ö±²¼[1][9] = Bones::Ö±²¼ÓÒ¼ç;
-		Ö±²¼[1][10] = Bones::Ö±²¼ÓÒ¼ç + 1;
-		Ö±²¼[1][11] = Bones::Ö±²¼ÓÒ¼ç + 3;
-		Ö±²¼[1][12] = Bones::Ö±²¼ÓÒ¼ç + 2;
-		Ö±²¼[1][13] = Bones::Ö±²¼ÓÒ¼ç + 4;
-		Ö±²¼[1][14] = Bones::Ö±²¼ÓÒ¼ç + 5;
-		Ö±²¼[1][15] = Bones::Ö±²¼ÓÒ¼ç + 7;
+		ç›´å¸ƒ[1][8] = Bones::ç›´å¸ƒå³è‚© - 2;
+		ç›´å¸ƒ[1][9] = Bones::ç›´å¸ƒå³è‚©;
+		ç›´å¸ƒ[1][10] = Bones::ç›´å¸ƒå³è‚© + 1;
+		ç›´å¸ƒ[1][11] = Bones::ç›´å¸ƒå³è‚© + 3;
+		ç›´å¸ƒ[1][12] = Bones::ç›´å¸ƒå³è‚© + 2;
+		ç›´å¸ƒ[1][13] = Bones::ç›´å¸ƒå³è‚© + 4;
+		ç›´å¸ƒ[1][14] = Bones::ç›´å¸ƒå³è‚© + 5;
+		ç›´å¸ƒ[1][15] = Bones::ç›´å¸ƒå³è‚© + 7;
 
-		Ö±²¼[2][0] = Bones::Ö±²¼×óÏ¥ + 2;
-		Ö±²¼[2][1] = Bones::Ö±²¼×óÏ¥ + 1;
-		Ö±²¼[2][2] = Bones::Ö±²¼×óÏ¥;
-		Ö±²¼[2][3] = Bones::ŒÅ;
-		Ö±²¼[2][4] = Bones::Ö±²¼ÓÒÏ¥;
-		Ö±²¼[2][5] = Bones::Ö±²¼ÓÒÏ¥ + 1;
-		Ö±²¼[2][6] = Bones::Ö±²¼ÓÒÏ¥ + 2;
+		ç›´å¸ƒ[2][0] = Bones::ç›´å¸ƒå·¦è† + 2;
+		ç›´å¸ƒ[2][1] = Bones::ç›´å¸ƒå·¦è† + 1;
+		ç›´å¸ƒ[2][2] = Bones::ç›´å¸ƒå·¦è†;
+		ç›´å¸ƒ[2][3] = Bones::å±Œ;
+		ç›´å¸ƒ[2][4] = Bones::ç›´å¸ƒå³è†;
+		ç›´å¸ƒ[2][5] = Bones::ç›´å¸ƒå³è† + 1;
+		ç›´å¸ƒ[2][6] = Bones::ç›´å¸ƒå³è† + 2;
 	}
-	//ÃüÂö
+	//å‘½è„‰
 	{
-		ÃüÂö[0][0] = Bones::head;
-		ÃüÂö[0][1] = Bones::neck;
-		ÃüÂö[0][2] = Bones::chest;
-		ÃüÂö[0][3] = Bones::abdomen;
-		ÃüÂö[0][4] = Bones::ŒÅ;
+		å‘½è„‰[0][0] = Bones::head;
+		å‘½è„‰[0][1] = Bones::neck;
+		å‘½è„‰[0][2] = Bones::chest;
+		å‘½è„‰[0][3] = Bones::abdomen;
+		å‘½è„‰[0][4] = Bones::å±Œ;
 
-		ÃüÂö[1][0] = Bones::ÃüÂö×ó¼ç + 7;
-		ÃüÂö[1][1] = Bones::ÃüÂö×ó¼ç + 5;
-		ÃüÂö[1][2] = Bones::ÃüÂö×ó¼ç + 4;
-		ÃüÂö[1][3] = Bones::ÃüÂö×ó¼ç + 2;
-		ÃüÂö[1][4] = Bones::ÃüÂö×ó¼ç + 3;
-		ÃüÂö[1][5] = Bones::ÃüÂö×ó¼ç + 1;
-		ÃüÂö[1][6] = Bones::ÃüÂö×ó¼ç;
-		ÃüÂö[1][7] = Bones::ÃüÂö×ó¼ç - 2;
+		å‘½è„‰[1][0] = Bones::å‘½è„‰å·¦è‚© + 7;
+		å‘½è„‰[1][1] = Bones::å‘½è„‰å·¦è‚© + 5;
+		å‘½è„‰[1][2] = Bones::å‘½è„‰å·¦è‚© + 4;
+		å‘½è„‰[1][3] = Bones::å‘½è„‰å·¦è‚© + 2;
+		å‘½è„‰[1][4] = Bones::å‘½è„‰å·¦è‚© + 3;
+		å‘½è„‰[1][5] = Bones::å‘½è„‰å·¦è‚© + 1;
+		å‘½è„‰[1][6] = Bones::å‘½è„‰å·¦è‚©;
+		å‘½è„‰[1][7] = Bones::å‘½è„‰å·¦è‚© - 2;
 
-		ÃüÂö[1][8] = Bones::ÃüÂöÓÒ¼ç - 2;
-		ÃüÂö[1][9] = Bones::ÃüÂöÓÒ¼ç;
-		ÃüÂö[1][10] = Bones::ÃüÂöÓÒ¼ç + 1;
-		ÃüÂö[1][11] = Bones::ÃüÂöÓÒ¼ç + 3;
-		ÃüÂö[1][12] = Bones::ÃüÂöÓÒ¼ç + 2;
-		ÃüÂö[1][13] = Bones::ÃüÂöÓÒ¼ç + 4;
-		ÃüÂö[1][14] = Bones::ÃüÂöÓÒ¼ç + 5;
-		ÃüÂö[1][15] = Bones::ÃüÂöÓÒ¼ç + 7;
+		å‘½è„‰[1][8] = Bones::å‘½è„‰å³è‚© - 2;
+		å‘½è„‰[1][9] = Bones::å‘½è„‰å³è‚©;
+		å‘½è„‰[1][10] = Bones::å‘½è„‰å³è‚© + 1;
+		å‘½è„‰[1][11] = Bones::å‘½è„‰å³è‚© + 3;
+		å‘½è„‰[1][12] = Bones::å‘½è„‰å³è‚© + 2;
+		å‘½è„‰[1][13] = Bones::å‘½è„‰å³è‚© + 4;
+		å‘½è„‰[1][14] = Bones::å‘½è„‰å³è‚© + 5;
+		å‘½è„‰[1][15] = Bones::å‘½è„‰å³è‚© + 7;
 
-		ÃüÂö[2][0] = Bones::ÃüÂö×óÏ¥ + 2;
-		ÃüÂö[2][1] = Bones::ÃüÂö×óÏ¥ + 1;
-		ÃüÂö[2][2] = Bones::ÃüÂö×óÏ¥;
-		ÃüÂö[2][3] = Bones::ŒÅ;
-		ÃüÂö[2][4] = Bones::ÃüÂöÓÒÏ¥;
-		ÃüÂö[2][5] = Bones::ÃüÂöÓÒÏ¥ + 1;
-		ÃüÂö[2][6] = Bones::ÃüÂöÓÒÏ¥ + 2;
+		å‘½è„‰[2][0] = Bones::å‘½è„‰å·¦è† + 2;
+		å‘½è„‰[2][1] = Bones::å‘½è„‰å·¦è† + 1;
+		å‘½è„‰[2][2] = Bones::å‘½è„‰å·¦è†;
+		å‘½è„‰[2][3] = Bones::å±Œ;
+		å‘½è„‰[2][4] = Bones::å‘½è„‰å³è†;
+		å‘½è„‰[2][5] = Bones::å‘½è„‰å³è† + 1;
+		å‘½è„‰[2][6] = Bones::å‘½è„‰å³è† + 2;
 	}
-	//Ì½Â·
+	//æ¢è·¯
 	{
-		Ì½Â·[0][0] = Bones::head;
-		Ì½Â·[0][1] = Bones::neck;
-		Ì½Â·[0][2] = Bones::chest;
-		Ì½Â·[0][3] = Bones::abdomen;
-		Ì½Â·[0][4] = Bones::ŒÅ;
+		æ¢è·¯[0][0] = Bones::head;
+		æ¢è·¯[0][1] = Bones::neck;
+		æ¢è·¯[0][2] = Bones::chest;
+		æ¢è·¯[0][3] = Bones::abdomen;
+		æ¢è·¯[0][4] = Bones::å±Œ;
 
-		Ì½Â·[1][0] = Bones::Ì½Â·×ó¼ç + 6;
-		Ì½Â·[1][1] = Bones::Ì½Â·×ó¼ç + 5;
-		Ì½Â·[1][2] = Bones::Ì½Â·×ó¼ç + 4;
-		Ì½Â·[1][3] = Bones::Ì½Â·×ó¼ç + 3;
-		Ì½Â·[1][4] = Bones::Ì½Â·×ó¼ç + 2;
-		Ì½Â·[1][5] = Bones::Ì½Â·×ó¼ç + 1;
-		Ì½Â·[1][6] = Bones::Ì½Â·×ó¼ç;
-		Ì½Â·[1][7] = Bones::Ì½Â·×ó¼ç - 1;
+		æ¢è·¯[1][0] = Bones::æ¢è·¯å·¦è‚© + 6;
+		æ¢è·¯[1][1] = Bones::æ¢è·¯å·¦è‚© + 5;
+		æ¢è·¯[1][2] = Bones::æ¢è·¯å·¦è‚© + 4;
+		æ¢è·¯[1][3] = Bones::æ¢è·¯å·¦è‚© + 3;
+		æ¢è·¯[1][4] = Bones::æ¢è·¯å·¦è‚© + 2;
+		æ¢è·¯[1][5] = Bones::æ¢è·¯å·¦è‚© + 1;
+		æ¢è·¯[1][6] = Bones::æ¢è·¯å·¦è‚©;
+		æ¢è·¯[1][7] = Bones::æ¢è·¯å·¦è‚© - 1;
 
-		Ì½Â·[1][8] = Bones::Ì½Â·ÓÒ¼ç - 1;
-		Ì½Â·[1][9] = Bones::Ì½Â·ÓÒ¼ç;
-		Ì½Â·[1][10] = Bones::Ì½Â·ÓÒ¼ç + 1;
-		Ì½Â·[1][11] = Bones::Ì½Â·ÓÒ¼ç + 2;
-		Ì½Â·[1][12] = Bones::Ì½Â·ÓÒ¼ç + 3;
-		Ì½Â·[1][13] = Bones::Ì½Â·ÓÒ¼ç + 4;
-		Ì½Â·[1][14] = Bones::Ì½Â·ÓÒ¼ç + 5;
-		Ì½Â·[1][15] = Bones::Ì½Â·ÓÒ¼ç + 6;
+		æ¢è·¯[1][8] = Bones::æ¢è·¯å³è‚© - 1;
+		æ¢è·¯[1][9] = Bones::æ¢è·¯å³è‚©;
+		æ¢è·¯[1][10] = Bones::æ¢è·¯å³è‚© + 1;
+		æ¢è·¯[1][11] = Bones::æ¢è·¯å³è‚© + 2;
+		æ¢è·¯[1][12] = Bones::æ¢è·¯å³è‚© + 3;
+		æ¢è·¯[1][13] = Bones::æ¢è·¯å³è‚© + 4;
+		æ¢è·¯[1][14] = Bones::æ¢è·¯å³è‚© + 5;
+		æ¢è·¯[1][15] = Bones::æ¢è·¯å³è‚© + 6;
 
-		Ì½Â·[2][0] = Bones::Ì½Â·×óÏ¥ + 2;
-		Ì½Â·[2][1] = Bones::Ì½Â·×óÏ¥ + 1;
-		Ì½Â·[2][2] = Bones::Ì½Â·×óÏ¥;
-		Ì½Â·[2][3] = Bones::ŒÅ;
-		Ì½Â·[2][4] = Bones::Ì½Â·ÓÒÏ¥;
-		Ì½Â·[2][5] = Bones::Ì½Â·ÓÒÏ¥ + 1;
-		Ì½Â·[2][6] = Bones::Ì½Â·ÓÒÏ¥ + 2;
+		æ¢è·¯[2][0] = Bones::æ¢è·¯å·¦è† + 2;
+		æ¢è·¯[2][1] = Bones::æ¢è·¯å·¦è† + 1;
+		æ¢è·¯[2][2] = Bones::æ¢è·¯å·¦è†;
+		æ¢è·¯[2][3] = Bones::å±Œ;
+		æ¢è·¯[2][4] = Bones::æ¢è·¯å³è†;
+		æ¢è·¯[2][5] = Bones::æ¢è·¯å³è† + 1;
+		æ¢è·¯[2][6] = Bones::æ¢è·¯å³è† + 2;
 	}
-	//¶¯Á¦
+	//åŠ¨åŠ›
 	{
-		¶¯Á¦[0][0] = Bones::head;
-		¶¯Á¦[0][1] = Bones::neck;
-		¶¯Á¦[0][2] = Bones::chest;
-		¶¯Á¦[0][3] = Bones::abdomen;
-		¶¯Á¦[0][4] = Bones::ŒÅ;
+		åŠ¨åŠ›[0][0] = Bones::head;
+		åŠ¨åŠ›[0][1] = Bones::neck;
+		åŠ¨åŠ›[0][2] = Bones::chest;
+		åŠ¨åŠ›[0][3] = Bones::abdomen;
+		åŠ¨åŠ›[0][4] = Bones::å±Œ;
 
-		¶¯Á¦[1][0] = Bones::¶¯Á¦×ó¼ç + 7;
-		¶¯Á¦[1][1] = Bones::¶¯Á¦×ó¼ç + 5;
-		¶¯Á¦[1][2] = Bones::¶¯Á¦×ó¼ç + 4;
-		¶¯Á¦[1][3] = Bones::¶¯Á¦×ó¼ç + 2;
-		¶¯Á¦[1][4] = Bones::¶¯Á¦×ó¼ç + 3;
-		¶¯Á¦[1][5] = Bones::¶¯Á¦×ó¼ç + 1;
-		¶¯Á¦[1][6] = Bones::¶¯Á¦×ó¼ç;
-		¶¯Á¦[1][7] = Bones::¶¯Á¦×ó¼ç - 2;
+		åŠ¨åŠ›[1][0] = Bones::åŠ¨åŠ›å·¦è‚© + 7;
+		åŠ¨åŠ›[1][1] = Bones::åŠ¨åŠ›å·¦è‚© + 5;
+		åŠ¨åŠ›[1][2] = Bones::åŠ¨åŠ›å·¦è‚© + 4;
+		åŠ¨åŠ›[1][3] = Bones::åŠ¨åŠ›å·¦è‚© + 2;
+		åŠ¨åŠ›[1][4] = Bones::åŠ¨åŠ›å·¦è‚© + 3;
+		åŠ¨åŠ›[1][5] = Bones::åŠ¨åŠ›å·¦è‚© + 1;
+		åŠ¨åŠ›[1][6] = Bones::åŠ¨åŠ›å·¦è‚©;
+		åŠ¨åŠ›[1][7] = Bones::åŠ¨åŠ›å·¦è‚© - 2;
 
-		¶¯Á¦[1][8] = Bones::¶¯Á¦ÓÒ¼ç - 2;
-		¶¯Á¦[1][9] = Bones::¶¯Á¦ÓÒ¼ç;
-		¶¯Á¦[1][10] = Bones::¶¯Á¦ÓÒ¼ç + 1;
-		¶¯Á¦[1][11] = Bones::¶¯Á¦ÓÒ¼ç + 3;
-		¶¯Á¦[1][12] = Bones::¶¯Á¦ÓÒ¼ç + 2;
-		¶¯Á¦[1][13] = Bones::¶¯Á¦ÓÒ¼ç + 4;
-		¶¯Á¦[1][14] = Bones::¶¯Á¦ÓÒ¼ç + 5;
-		¶¯Á¦[1][15] = Bones::¶¯Á¦ÓÒ¼ç + 7;
+		åŠ¨åŠ›[1][8] = Bones::åŠ¨åŠ›å³è‚© - 2;
+		åŠ¨åŠ›[1][9] = Bones::åŠ¨åŠ›å³è‚©;
+		åŠ¨åŠ›[1][10] = Bones::åŠ¨åŠ›å³è‚© + 1;
+		åŠ¨åŠ›[1][11] = Bones::åŠ¨åŠ›å³è‚© + 3;
+		åŠ¨åŠ›[1][12] = Bones::åŠ¨åŠ›å³è‚© + 2;
+		åŠ¨åŠ›[1][13] = Bones::åŠ¨åŠ›å³è‚© + 4;
+		åŠ¨åŠ›[1][14] = Bones::åŠ¨åŠ›å³è‚© + 5;
+		åŠ¨åŠ›[1][15] = Bones::åŠ¨åŠ›å³è‚© + 7;
 
-		¶¯Á¦[2][0] = Bones::¶¯Á¦×óÏ¥ - 3;
-		¶¯Á¦[2][1] = Bones::¶¯Á¦×óÏ¥ - 2;
-		¶¯Á¦[2][2] = Bones::¶¯Á¦×óÏ¥;
-		¶¯Á¦[2][3] = Bones::ŒÅ;
-		¶¯Á¦[2][4] = Bones::¶¯Á¦ÓÒÏ¥;
-		¶¯Á¦[2][5] = Bones::¶¯Á¦ÓÒÏ¥ + 1;
-		¶¯Á¦[2][6] = Bones::¶¯Á¦ÓÒÏ¥ + 2;
+		åŠ¨åŠ›[2][0] = Bones::åŠ¨åŠ›å·¦è† - 3;
+		åŠ¨åŠ›[2][1] = Bones::åŠ¨åŠ›å·¦è† - 2;
+		åŠ¨åŠ›[2][2] = Bones::åŠ¨åŠ›å·¦è†;
+		åŠ¨åŠ›[2][3] = Bones::å±Œ;
+		åŠ¨åŠ›[2][4] = Bones::åŠ¨åŠ›å³è†;
+		åŠ¨åŠ›[2][5] = Bones::åŠ¨åŠ›å³è† + 1;
+		åŠ¨åŠ›[2][6] = Bones::åŠ¨åŠ›å³è† + 2;
 	}
-	//¶ñÁé
+	//æ¶çµ
 	{
-		¶ñÁé[0][0] = Bones::head;
-		¶ñÁé[0][1] = Bones::neck;
-		¶ñÁé[0][2] = Bones::chest;
-		¶ñÁé[0][3] = Bones::abdomen;
-		¶ñÁé[0][4] = Bones::ŒÅ;
+		æ¶çµ[0][0] = Bones::head;
+		æ¶çµ[0][1] = Bones::neck;
+		æ¶çµ[0][2] = Bones::chest;
+		æ¶çµ[0][3] = Bones::abdomen;
+		æ¶çµ[0][4] = Bones::å±Œ;
 
-		¶ñÁé[1][0] = Bones::¶ñÁé×ó¼ç + 7;
-		¶ñÁé[1][1] = Bones::¶ñÁé×ó¼ç + 5;
-		¶ñÁé[1][2] = Bones::¶ñÁé×ó¼ç + 4;
-		¶ñÁé[1][3] = Bones::¶ñÁé×ó¼ç + 2;
-		¶ñÁé[1][4] = Bones::¶ñÁé×ó¼ç + 3;
-		¶ñÁé[1][5] = Bones::¶ñÁé×ó¼ç + 1;
-		¶ñÁé[1][6] = Bones::¶ñÁé×ó¼ç;
-		¶ñÁé[1][7] = Bones::¶ñÁé×ó¼ç - 2;
+		æ¶çµ[1][0] = Bones::æ¶çµå·¦è‚© + 7;
+		æ¶çµ[1][1] = Bones::æ¶çµå·¦è‚© + 5;
+		æ¶çµ[1][2] = Bones::æ¶çµå·¦è‚© + 4;
+		æ¶çµ[1][3] = Bones::æ¶çµå·¦è‚© + 2;
+		æ¶çµ[1][4] = Bones::æ¶çµå·¦è‚© + 3;
+		æ¶çµ[1][5] = Bones::æ¶çµå·¦è‚© + 1;
+		æ¶çµ[1][6] = Bones::æ¶çµå·¦è‚©;
+		æ¶çµ[1][7] = Bones::æ¶çµå·¦è‚© - 2;
 
-		¶ñÁé[1][8] = Bones::¶ñÁéÓÒ¼ç - 2;
-		¶ñÁé[1][9] = Bones::¶ñÁéÓÒ¼ç;
-		¶ñÁé[1][10] = Bones::¶ñÁéÓÒ¼ç + 1;
-		¶ñÁé[1][11] = Bones::¶ñÁéÓÒ¼ç + 3;
-		¶ñÁé[1][12] = Bones::¶ñÁéÓÒ¼ç + 2;
-		¶ñÁé[1][13] = Bones::¶ñÁéÓÒ¼ç + 4;
-		¶ñÁé[1][14] = Bones::¶ñÁéÓÒ¼ç + 5;
-		¶ñÁé[1][15] = Bones::¶ñÁéÓÒ¼ç + 7;
+		æ¶çµ[1][8] = Bones::æ¶çµå³è‚© - 2;
+		æ¶çµ[1][9] = Bones::æ¶çµå³è‚©;
+		æ¶çµ[1][10] = Bones::æ¶çµå³è‚© + 1;
+		æ¶çµ[1][11] = Bones::æ¶çµå³è‚© + 3;
+		æ¶çµ[1][12] = Bones::æ¶çµå³è‚© + 2;
+		æ¶çµ[1][13] = Bones::æ¶çµå³è‚© + 4;
+		æ¶çµ[1][14] = Bones::æ¶çµå³è‚© + 5;
+		æ¶çµ[1][15] = Bones::æ¶çµå³è‚© + 7;
 
-		¶ñÁé[2][0] = Bones::¶ñÁé×óÏ¥ + 2;
-		¶ñÁé[2][1] = Bones::¶ñÁé×óÏ¥ + 1;
-		¶ñÁé[2][2] = Bones::¶ñÁé×óÏ¥;
-		¶ñÁé[2][3] = Bones::ŒÅ;
-		¶ñÁé[2][4] = Bones::¶ñÁéÓÒÏ¥;
-		¶ñÁé[2][5] = Bones::¶ñÁéÓÒÏ¥ + 1;
-		¶ñÁé[2][6] = Bones::¶ñÁéÓÒÏ¥ + 2;
+		æ¶çµ[2][0] = Bones::æ¶çµå·¦è† + 2;
+		æ¶çµ[2][1] = Bones::æ¶çµå·¦è† + 1;
+		æ¶çµ[2][2] = Bones::æ¶çµå·¦è†;
+		æ¶çµ[2][3] = Bones::å±Œ;
+		æ¶çµ[2][4] = Bones::æ¶çµå³è†;
+		æ¶çµ[2][5] = Bones::æ¶çµå³è† + 1;
+		æ¶çµ[2][6] = Bones::æ¶çµå³è† + 2;
 	}
-	//°à¼Ó
+	//ç­åŠ 
 	{
-		°à¼Ó[0][0] = Bones::head;
-		°à¼Ó[0][1] = Bones::neck;
-		°à¼Ó[0][2] = Bones::chest;
-		°à¼Ó[0][3] = Bones::abdomen;
-		°à¼Ó[0][4] = Bones::ŒÅ;
+		ç­åŠ [0][0] = Bones::head;
+		ç­åŠ [0][1] = Bones::neck;
+		ç­åŠ [0][2] = Bones::chest;
+		ç­åŠ [0][3] = Bones::abdomen;
+		ç­åŠ [0][4] = Bones::å±Œ;
 
-		°à¼Ó[1][0] = Bones::°à¼Ó×ó¼ç + 7;
-		°à¼Ó[1][1] = Bones::°à¼Ó×ó¼ç + 5;
-		°à¼Ó[1][2] = Bones::°à¼Ó×ó¼ç + 4;
-		°à¼Ó[1][3] = Bones::°à¼Ó×ó¼ç + 2;
-		°à¼Ó[1][4] = Bones::°à¼Ó×ó¼ç + 3;
-		°à¼Ó[1][5] = Bones::°à¼Ó×ó¼ç + 1;
-		°à¼Ó[1][6] = Bones::°à¼Ó×ó¼ç;
-		°à¼Ó[1][7] = Bones::°à¼Ó×ó¼ç - 2;
+		ç­åŠ [1][0] = Bones::ç­åŠ å·¦è‚© + 7;
+		ç­åŠ [1][1] = Bones::ç­åŠ å·¦è‚© + 5;
+		ç­åŠ [1][2] = Bones::ç­åŠ å·¦è‚© + 4;
+		ç­åŠ [1][3] = Bones::ç­åŠ å·¦è‚© + 2;
+		ç­åŠ [1][4] = Bones::ç­åŠ å·¦è‚© + 3;
+		ç­åŠ [1][5] = Bones::ç­åŠ å·¦è‚© + 1;
+		ç­åŠ [1][6] = Bones::ç­åŠ å·¦è‚©;
+		ç­åŠ [1][7] = Bones::ç­åŠ å·¦è‚© - 2;
 
-		°à¼Ó[1][8] = Bones::°à¼ÓÓÒ¼ç - 2;
-		°à¼Ó[1][9] = Bones::°à¼ÓÓÒ¼ç;
-		°à¼Ó[1][10] = Bones::°à¼ÓÓÒ¼ç + 1;
-		°à¼Ó[1][11] = Bones::°à¼ÓÓÒ¼ç + 3;
-		°à¼Ó[1][12] = Bones::°à¼ÓÓÒ¼ç + 2;
-		°à¼Ó[1][13] = Bones::°à¼ÓÓÒ¼ç + 4;
-		°à¼Ó[1][14] = Bones::°à¼ÓÓÒ¼ç + 5;
-		°à¼Ó[1][15] = Bones::°à¼ÓÓÒ¼ç + 7;
+		ç­åŠ [1][8] = Bones::ç­åŠ å³è‚© - 2;
+		ç­åŠ [1][9] = Bones::ç­åŠ å³è‚©;
+		ç­åŠ [1][10] = Bones::ç­åŠ å³è‚© + 1;
+		ç­åŠ [1][11] = Bones::ç­åŠ å³è‚© + 3;
+		ç­åŠ [1][12] = Bones::ç­åŠ å³è‚© + 2;
+		ç­åŠ [1][13] = Bones::ç­åŠ å³è‚© + 4;
+		ç­åŠ [1][14] = Bones::ç­åŠ å³è‚© + 5;
+		ç­åŠ [1][15] = Bones::ç­åŠ å³è‚© + 7;
 
-		°à¼Ó[2][0] = Bones::°à¼Ó×óÏ¥ + 2;
-		°à¼Ó[2][1] = Bones::°à¼Ó×óÏ¥ + 1;
-		°à¼Ó[2][2] = Bones::°à¼Ó×óÏ¥;
-		°à¼Ó[2][3] = Bones::ŒÅ;
-		°à¼Ó[2][4] = Bones::°à¼ÓÓÒÏ¥;
-		°à¼Ó[2][5] = Bones::°à¼ÓÓÒÏ¥ + 1;
-		°à¼Ó[2][6] = Bones::°à¼ÓÓÒÏ¥ + 2;
+		ç­åŠ [2][0] = Bones::ç­åŠ å·¦è† + 2;
+		ç­åŠ [2][1] = Bones::ç­åŠ å·¦è† + 1;
+		ç­åŠ [2][2] = Bones::ç­åŠ å·¦è†;
+		ç­åŠ [2][3] = Bones::å±Œ;
+		ç­åŠ [2][4] = Bones::ç­åŠ å³è†;
+		ç­åŠ [2][5] = Bones::ç­åŠ å³è† + 1;
+		ç­åŠ [2][6] = Bones::ç­åŠ å³è† + 2;
 	}
-	//ÇÖÊ´
+	//ä¾µèš€
 	{
-		ÇÖÊ´[0][0] = Bones::head;
-		ÇÖÊ´[0][1] = Bones::neck;
-		ÇÖÊ´[0][2] = Bones::chest;
-		ÇÖÊ´[0][3] = Bones::abdomen;
-		ÇÖÊ´[0][4] = Bones::ŒÅ;
+		ä¾µèš€[0][0] = Bones::head;
+		ä¾µèš€[0][1] = Bones::neck;
+		ä¾µèš€[0][2] = Bones::chest;
+		ä¾µèš€[0][3] = Bones::abdomen;
+		ä¾µèš€[0][4] = Bones::å±Œ;
 
-		ÇÖÊ´[1][0] = Bones::ÇÖÊ´×ó¼ç + 7;
-		ÇÖÊ´[1][1] = Bones::ÇÖÊ´×ó¼ç + 5;
-		ÇÖÊ´[1][2] = Bones::ÇÖÊ´×ó¼ç + 4;
-		ÇÖÊ´[1][3] = Bones::ÇÖÊ´×ó¼ç + 2;
-		ÇÖÊ´[1][4] = Bones::ÇÖÊ´×ó¼ç + 3;
-		ÇÖÊ´[1][5] = Bones::ÇÖÊ´×ó¼ç + 1;
-		ÇÖÊ´[1][6] = Bones::ÇÖÊ´×ó¼ç;
-		ÇÖÊ´[1][7] = Bones::ÇÖÊ´×ó¼ç - 2;
+		ä¾µèš€[1][0] = Bones::ä¾µèš€å·¦è‚© + 7;
+		ä¾µèš€[1][1] = Bones::ä¾µèš€å·¦è‚© + 5;
+		ä¾µèš€[1][2] = Bones::ä¾µèš€å·¦è‚© + 4;
+		ä¾µèš€[1][3] = Bones::ä¾µèš€å·¦è‚© + 2;
+		ä¾µèš€[1][4] = Bones::ä¾µèš€å·¦è‚© + 3;
+		ä¾µèš€[1][5] = Bones::ä¾µèš€å·¦è‚© + 1;
+		ä¾µèš€[1][6] = Bones::ä¾µèš€å·¦è‚©;
+		ä¾µèš€[1][7] = Bones::ä¾µèš€å·¦è‚© - 2;
 
-		ÇÖÊ´[1][8] = Bones::ÇÖÊ´ÓÒ¼ç - 2;
-		ÇÖÊ´[1][9] = Bones::ÇÖÊ´ÓÒ¼ç;
-		ÇÖÊ´[1][10] = Bones::ÇÖÊ´ÓÒ¼ç + 1;
-		ÇÖÊ´[1][11] = Bones::ÇÖÊ´ÓÒ¼ç + 3;
-		ÇÖÊ´[1][12] = Bones::ÇÖÊ´ÓÒ¼ç + 2;
-		ÇÖÊ´[1][13] = Bones::ÇÖÊ´ÓÒ¼ç + 4;
-		ÇÖÊ´[1][14] = Bones::ÇÖÊ´ÓÒ¼ç + 5;
-		ÇÖÊ´[1][15] = Bones::ÇÖÊ´ÓÒ¼ç + 7;
+		ä¾µèš€[1][8] = Bones::ä¾µèš€å³è‚© - 2;
+		ä¾µèš€[1][9] = Bones::ä¾µèš€å³è‚©;
+		ä¾µèš€[1][10] = Bones::ä¾µèš€å³è‚© + 1;
+		ä¾µèš€[1][11] = Bones::ä¾µèš€å³è‚© + 3;
+		ä¾µèš€[1][12] = Bones::ä¾µèš€å³è‚© + 2;
+		ä¾µèš€[1][13] = Bones::ä¾µèš€å³è‚© + 4;
+		ä¾µèš€[1][14] = Bones::ä¾µèš€å³è‚© + 5;
+		ä¾µèš€[1][15] = Bones::ä¾µèš€å³è‚© + 7;
 
-		ÇÖÊ´[2][0] = Bones::ÇÖÊ´×óÏ¥ + 2;
-		ÇÖÊ´[2][1] = Bones::ÇÖÊ´×óÏ¥ + 1;
-		ÇÖÊ´[2][2] = Bones::ÇÖÊ´×óÏ¥;
-		ÇÖÊ´[2][3] = Bones::ŒÅ;
-		ÇÖÊ´[2][4] = Bones::ÇÖÊ´ÓÒÏ¥;
-		ÇÖÊ´[2][5] = Bones::ÇÖÊ´ÓÒÏ¥ + 1;
-		ÇÖÊ´[2][6] = Bones::ÇÖÊ´ÓÒÏ¥ + 2;
+		ä¾µèš€[2][0] = Bones::ä¾µèš€å·¦è† + 2;
+		ä¾µèš€[2][1] = Bones::ä¾µèš€å·¦è† + 1;
+		ä¾µèš€[2][2] = Bones::ä¾µèš€å·¦è†;
+		ä¾µèš€[2][3] = Bones::å±Œ;
+		ä¾µèš€[2][4] = Bones::ä¾µèš€å³è†;
+		ä¾µèš€[2][5] = Bones::ä¾µèš€å³è† + 1;
+		ä¾µèš€[2][6] = Bones::ä¾µèš€å³è† + 2;
 	}
-	//»ÃÏó
+	//å¹»è±¡
 	{
-		»ÃÏó[0][0] = Bones::head;
-		»ÃÏó[0][1] = Bones::neck;
-		»ÃÏó[0][2] = Bones::chest;
-		»ÃÏó[0][3] = Bones::abdomen;
-		»ÃÏó[0][4] = Bones::ŒÅ;
+		å¹»è±¡[0][0] = Bones::head;
+		å¹»è±¡[0][1] = Bones::neck;
+		å¹»è±¡[0][2] = Bones::chest;
+		å¹»è±¡[0][3] = Bones::abdomen;
+		å¹»è±¡[0][4] = Bones::å±Œ;
 
-		»ÃÏó[1][0] = Bones::»ÃÏó×ó¼ç + 7;
-		»ÃÏó[1][1] = Bones::»ÃÏó×ó¼ç + 5;
-		»ÃÏó[1][2] = Bones::»ÃÏó×ó¼ç + 4;
-		»ÃÏó[1][3] = Bones::»ÃÏó×ó¼ç + 2;
-		»ÃÏó[1][4] = Bones::»ÃÏó×ó¼ç + 3;
-		»ÃÏó[1][5] = Bones::»ÃÏó×ó¼ç + 1;
-		»ÃÏó[1][6] = Bones::»ÃÏó×ó¼ç;
-		»ÃÏó[1][7] = Bones::»ÃÏó×ó¼ç - 1;
+		å¹»è±¡[1][0] = Bones::å¹»è±¡å·¦è‚© + 7;
+		å¹»è±¡[1][1] = Bones::å¹»è±¡å·¦è‚© + 5;
+		å¹»è±¡[1][2] = Bones::å¹»è±¡å·¦è‚© + 4;
+		å¹»è±¡[1][3] = Bones::å¹»è±¡å·¦è‚© + 2;
+		å¹»è±¡[1][4] = Bones::å¹»è±¡å·¦è‚© + 3;
+		å¹»è±¡[1][5] = Bones::å¹»è±¡å·¦è‚© + 1;
+		å¹»è±¡[1][6] = Bones::å¹»è±¡å·¦è‚©;
+		å¹»è±¡[1][7] = Bones::å¹»è±¡å·¦è‚© - 1;
 
-		»ÃÏó[1][8] = Bones::»ÃÏóÓÒ¼ç - 1;
-		»ÃÏó[1][9] = Bones::»ÃÏóÓÒ¼ç;
-		»ÃÏó[1][10] = Bones::»ÃÏóÓÒ¼ç + 1;
-		»ÃÏó[1][11] = Bones::»ÃÏóÓÒ¼ç + 3;
-		»ÃÏó[1][12] = Bones::»ÃÏóÓÒ¼ç + 2;
-		»ÃÏó[1][13] = Bones::»ÃÏóÓÒ¼ç + 4;
-		»ÃÏó[1][14] = Bones::»ÃÏóÓÒ¼ç + 5;
-		»ÃÏó[1][15] = Bones::»ÃÏóÓÒ¼ç + 7;
+		å¹»è±¡[1][8] = Bones::å¹»è±¡å³è‚© - 1;
+		å¹»è±¡[1][9] = Bones::å¹»è±¡å³è‚©;
+		å¹»è±¡[1][10] = Bones::å¹»è±¡å³è‚© + 1;
+		å¹»è±¡[1][11] = Bones::å¹»è±¡å³è‚© + 3;
+		å¹»è±¡[1][12] = Bones::å¹»è±¡å³è‚© + 2;
+		å¹»è±¡[1][13] = Bones::å¹»è±¡å³è‚© + 4;
+		å¹»è±¡[1][14] = Bones::å¹»è±¡å³è‚© + 5;
+		å¹»è±¡[1][15] = Bones::å¹»è±¡å³è‚© + 7;
 
-		»ÃÏó[2][0] = Bones::»ÃÏó×óÏ¥ + 2;
-		»ÃÏó[2][1] = Bones::»ÃÏó×óÏ¥ + 1;
-		»ÃÏó[2][2] = Bones::»ÃÏó×óÏ¥;
-		»ÃÏó[2][3] = Bones::ŒÅ;
-		»ÃÏó[2][4] = Bones::»ÃÏóÓÒÏ¥;
-		»ÃÏó[2][5] = Bones::»ÃÏóÓÒÏ¥ + 1;
-		»ÃÏó[2][6] = Bones::»ÃÏóÓÒÏ¥ + 2;
+		å¹»è±¡[2][0] = Bones::å¹»è±¡å·¦è† + 2;
+		å¹»è±¡[2][1] = Bones::å¹»è±¡å·¦è† + 1;
+		å¹»è±¡[2][2] = Bones::å¹»è±¡å·¦è†;
+		å¹»è±¡[2][3] = Bones::å±Œ;
+		å¹»è±¡[2][4] = Bones::å¹»è±¡å³è†;
+		å¹»è±¡[2][5] = Bones::å¹»è±¡å³è† + 1;
+		å¹»è±¡[2][6] = Bones::å¹»è±¡å³è† + 2;
 	}
-	//»ªÉ­
+	//åæ£®
 	{
-		»ªÉ­[0][0] = Bones::head;
-		»ªÉ­[0][1] = Bones::neck;
-		»ªÉ­[0][2] = Bones::chest;
-		»ªÉ­[0][3] = Bones::abdomen;
-		»ªÉ­[0][4] = Bones::ŒÅ;
+		åæ£®[0][0] = Bones::head;
+		åæ£®[0][1] = Bones::neck;
+		åæ£®[0][2] = Bones::chest;
+		åæ£®[0][3] = Bones::abdomen;
+		åæ£®[0][4] = Bones::å±Œ;
 
-		»ªÉ­[1][0] = Bones::»ªÉ­×ó¼ç + 7;
-		»ªÉ­[1][1] = Bones::»ªÉ­×ó¼ç + 5;
-		»ªÉ­[1][2] = Bones::»ªÉ­×ó¼ç + 4;
-		»ªÉ­[1][3] = Bones::»ªÉ­×ó¼ç + 2;
-		»ªÉ­[1][4] = Bones::»ªÉ­×ó¼ç + 3;
-		»ªÉ­[1][5] = Bones::»ªÉ­×ó¼ç + 1;
-		»ªÉ­[1][6] = Bones::»ªÉ­×ó¼ç;
-		»ªÉ­[1][7] = Bones::»ªÉ­×ó¼ç - 2;
+		åæ£®[1][0] = Bones::åæ£®å·¦è‚© + 7;
+		åæ£®[1][1] = Bones::åæ£®å·¦è‚© + 5;
+		åæ£®[1][2] = Bones::åæ£®å·¦è‚© + 4;
+		åæ£®[1][3] = Bones::åæ£®å·¦è‚© + 2;
+		åæ£®[1][4] = Bones::åæ£®å·¦è‚© + 3;
+		åæ£®[1][5] = Bones::åæ£®å·¦è‚© + 1;
+		åæ£®[1][6] = Bones::åæ£®å·¦è‚©;
+		åæ£®[1][7] = Bones::åæ£®å·¦è‚© - 2;
 
-		»ªÉ­[1][8] = Bones::»ªÉ­ÓÒ¼ç - 2;
-		»ªÉ­[1][9] = Bones::»ªÉ­ÓÒ¼ç;
-		»ªÉ­[1][10] = Bones::»ªÉ­ÓÒ¼ç + 1;
-		»ªÉ­[1][11] = Bones::»ªÉ­ÓÒ¼ç + 3;
-		»ªÉ­[1][12] = Bones::»ªÉ­ÓÒ¼ç + 2;
-		»ªÉ­[1][13] = Bones::»ªÉ­ÓÒ¼ç + 4;
-		»ªÉ­[1][14] = Bones::»ªÉ­ÓÒ¼ç + 5;
-		»ªÉ­[1][15] = Bones::»ªÉ­ÓÒ¼ç + 7;
+		åæ£®[1][8] = Bones::åæ£®å³è‚© - 2;
+		åæ£®[1][9] = Bones::åæ£®å³è‚©;
+		åæ£®[1][10] = Bones::åæ£®å³è‚© + 1;
+		åæ£®[1][11] = Bones::åæ£®å³è‚© + 3;
+		åæ£®[1][12] = Bones::åæ£®å³è‚© + 2;
+		åæ£®[1][13] = Bones::åæ£®å³è‚© + 4;
+		åæ£®[1][14] = Bones::åæ£®å³è‚© + 5;
+		åæ£®[1][15] = Bones::åæ£®å³è‚© + 7;
 
-		»ªÉ­[2][0] = Bones::»ªÉ­×óÏ¥ + 2;
-		»ªÉ­[2][1] = Bones::»ªÉ­×óÏ¥ + 1;
-		»ªÉ­[2][2] = Bones::»ªÉ­×óÏ¥;
-		»ªÉ­[2][3] = Bones::ŒÅ;
-		»ªÉ­[2][4] = Bones::»ªÉ­ÓÒÏ¥;
-		»ªÉ­[2][5] = Bones::»ªÉ­ÓÒÏ¥ + 1;
-		»ªÉ­[2][6] = Bones::»ªÉ­ÓÒÏ¥ + 2;
+		åæ£®[2][0] = Bones::åæ£®å·¦è† + 2;
+		åæ£®[2][1] = Bones::åæ£®å·¦è† + 1;
+		åæ£®[2][2] = Bones::åæ£®å·¦è†;
+		åæ£®[2][3] = Bones::å±Œ;
+		åæ£®[2][4] = Bones::åæ£®å³è†;
+		åæ£®[2][5] = Bones::åæ£®å³è† + 1;
+		åæ£®[2][6] = Bones::åæ£®å³è† + 2;
 	}
 }

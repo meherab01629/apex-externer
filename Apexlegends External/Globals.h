@@ -34,38 +34,20 @@ namespace Global {
 #include "CheatSDK/GuiRender/Gui.h"
 
 //cheat settings
-namespace AimBot
-{
-	bool Active = true;
-	bool Silent = false;
-	bool Nearest = true;
-	bool WeaponFix = true;
-	bool NoKnocked = true;
-	bool PredictType = false;
-
-	float FOV = 80.f;
-	float Smooth = 4.f;
-	float Distance = 250.f;
-}
 
 namespace Visuals
 {
 	bool ESP = true;
 	bool GlowESP = true;
+	bool SkeletonESP = true;
 	bool LootESP = true;
-	bool DrawCrossHair = true;
-	bool DrawFOV = true;
 	float DistanceESP = 300.f;
 	float DistanceLoot = 100.f;
 }
 
 namespace Misc
 {
-	bool Bhop = true;
-	//bool SpeedHack = false;
-	//float SpeedHackMP = 10.f;
-	//float SpeedHackOthMP = 4.f;
-	//float SpeedHackChoke = 10.f;
+	bool RecoilControl = true;
 }
 
 //offsets

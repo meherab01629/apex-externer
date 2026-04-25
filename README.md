@@ -15,38 +15,24 @@
 
 
 # Features
- * BunnyHop
- * Chams (Standard, Xyz)
- * ESP (2B, 2B Full, 3B, 3B Full)
- * Glow
- * Audio ESP
- * Field of View (Change your local FOV)
- * Third Party (bypass for sv_cheats not currently included)
- * Aimbot (Proximity, Head, Chest)
- * Fov Aimbot
- * Polished Aimbot
- * Trigger (interval in ms)
- * Recoil Control System (A single value that manages the yaw and recoil effect)
- * Crosshair (Static, Recoil dependent, Motor based)
- * Rewind (temporal manipulation in ms)
- * 2D Radar (showing enemy positions on a compact overlay)
- * Local Intel (Important information about the player's situation)
- * Esp Flags (Various information about opponents, health, armor, etc.)
- * Esp Info (Currently limited to naming and C4 owner)
- * Skeleton (Silhouettes defined by lines, including rewind)
- * Rewind Chams (Static, Arc-colored, Depends on last tick)
- * Dynamic Lighting (Using the engine to illuminate the player)
- * Night Mode (a change that invokes deeper shades of materials, along with sky transformation)
- * Esp Lines (selectively offered only at aimbot designated destinations)
- * Data Graphs (Showing ongoing FPS and Speed in stored archives, shown using lines and differences)
- * Arm Chams (Color spectrum, without limbs)
- * Weapon Chams (Color spectrum, except weapon)
- 
-
+ * ESP (Player and Item ESP)
+ * Skeleton ESP (Draws skeletal structure of players)
+ * Glow Effect (Makes entities glow through walls)
+ * Recoil Control (Reduces weapon recoil)
 
 
 # Key Assignments
  - INSERT (Close/open menu)
+ - HOME (Toggle menu visibility)
+ - F11 (Toggle ESP)
+ - F10 (Toggle Skeleton ESP)
+ - F2 (Cycle ESP distance: 100m to 1000m)
+ - F3 (Toggle Item ESP)
+ - F4 (Cycle Item ESP distance: 0m to 600m)
+ - F5 (Toggle hiding attachments)
+ - F6 (Toggle Recoil Control)
+ - F7 (Toggle showing NPCs/gas)
+ - F12 (Toggle Developer mode)
  - DELETE (Panic key - closes all cheat threads)
 
 ###Collapse during injection
